@@ -54,7 +54,7 @@ small{color:var(--mute)}h2{margin:0}
 .dlg .card{box-shadow:none}.dlg.bad{background:var(--bad);color:#fff;text-align:center;border-radius:20px;margin:auto 12px;width:auto}.dlg.bad button{width:100%}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 #msg{color:var(--bad);font-weight:600;margin:8px 0}#msg:empty{display:none}
-summary{cursor:pointer;font-weight:600}
+summary{cursor:pointer;font-weight:600}.okt{color:var(--ok);font-weight:600}
 .meta{font-size:12px;color:var(--mute)}
 .opc{padding:0;overflow:hidden;border-top:3px solid var(--c)}.opc.nc{border-color:var(--bad)}
 .ophd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--c) 9%,var(--card))}.ophd .when{margin-left:auto;font-size:12px;color:var(--mute)}
@@ -207,6 +207,7 @@ function render(){
   if(adm&&modal!=='ed')h+=`<div class="card">${opForm(tab)}</div>`;
   h+=D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40).map(o=>opCard(o,adm)).join('')||'<p><small>Aucune opération enregistrée.</small></p>'}
  else{h+=Object.entries(K).map(([k,t])=>`<div class="sec"><span>${t}</span></div>`+D.refs.filter(r=>r.kind===k&&!r.off).map(r=>adm?`<form class="card form" data-ref="${esc(r.id)}"><div class="two">${fields(k,r)}</div><div class="two"><button>Modifier</button><button type="button" data-off="${esc(r.id)}">Retirer</button></div></form>`:`<div class="card">${esc(full(r))}${r.cap?' · '+n(r.cap)+' L':''}</div>`).join('')+(adm?`<form class="card form" data-new="${k}"><div class="two">${fields(k,{})}</div><button class="go">Ajouter</button></form>`:'')).join('');
+  if(adm)h+=`<div class="sec"><span>Mon code secret</span></div>`+(DEMO?'<small>Disponible après connexion à la base de données.</small>':`<form id="pw" class="card form"><input name="a" type="password" minlength="8" autocomplete="new-password" placeholder="Nouveau code (8 caractères minimum)" aria-label="Nouveau code" required><input name="b" type="password" minlength="8" autocomplete="new-password" placeholder="Répéter le nouveau code" aria-label="Répéter le code" required><p id="pwm" class="neg"></p><button class="go">Changer mon code</button></form>`);
   if(adm)h+=`<div class="sec"><span>Distributeurs</span></div>`+(D.users||[]).map(u=>`<div class="card r2"><b>${esc(u.name)}</b><button class="sm" data-udel="${esc(u.name)}">Révoquer</button></div>`).join('')+(DEMO?'<small>Les codes personnels s’activent après connexion à la base de données.</small>':`<form id="user" class="card form"><input name="name" placeholder="Nom du distributeur" aria-label="Nom" required><input name="code" placeholder="Code secret personnel (4 caractères minimum)" aria-label="Code" minlength="4" required><button class="go">Ajouter</button></form>`)}
  if(modal==='nc')h+=`<div class="ov"><div class="dlg bad"><h2>🚫 Produit non conforme</h2><p>Présence d’eau : produit impropre à la distribution.</p><button class="go" data-close>OK</button></div></div>`;
  else if(modal==='st')h+=stForm();
@@ -234,6 +235,9 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
   if(v.q!==''){const q=+v.q;if(v.h&&isNaN(litres(r,+v.h)))return fail('Hauteur hors barème.');if(!r.cal&&q>r.cap)return fail('Valeur supérieure à la capacité.');
    op={id:mid(),type:'ja',at:new Date().toISOString(),src:'',dst:cur,q,cm:v.h?+v.h:null,ecart:q-stock(cur),by:me.name};D.ops.push(op)}
   r.st=v.s;modal=null;if(op)send('am_push',{p_op:op});return send('am_ref',{p_ref:r})}
+ if(f.id==='pw'){const pm=(m,ok)=>{const e=$('#pwm');e.textContent=m;e.className=ok?'okt':'neg'};
+  if(v.a!==v.b)return pm('Les deux codes sont différents.');if(v.a===code)return pm('Choisissez un code différent de l’actuel.');
+  return rpc('am_setcode',{p_new:v.a}).then(r=>{if(r!==1)return pm('Code refusé : 8 caractères minimum.');code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(/duplicate|unique/i.test(x.message)?'Ce code est déjà utilisé.':x.message))}
  if(f.id==='user'){f.reset();return send('am_user',{p_name:v.name,p_role:'dist',p_new:v.code})}
  const r=f.dataset.ref?ref(f.dataset.ref):mk(f.dataset.new,'','x'+Date.now());
  Object.assign(r,v,{cap:+v.cap||0,init:+v.init||0});if(!f.dataset.ref)D.refs.push(r);send('am_ref',{p_ref:r})};

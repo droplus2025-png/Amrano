@@ -32,6 +32,12 @@ begin perform am_who(p_code,'{admin}');
  if coalesce(p_op->>'type','') not in ('de','ch','di') or coalesce((p_op->>'q')::numeric,0)<=0 then raise exception 'Saisie invalide'; end if;
  update am_op set d=p_op where id=p_op->>'id'; end $$;
 
+create function am_setcode(p_code text, p_new text) returns integer language sql security definer set search_path=public as $$
+ with me as (select * from am_who(p_code,'{admin,dist}')),
+ up as (update am_user u set h=sha256(convert_to(p_new,'UTF8')) from me where u.name=me.name and length(p_new) >= case when me.role='admin' then 8 else 4 end returning 1)
+ select count(*)::int from up
+$$;
+
 create function am_del(p_code text, p_id text) returns void language plpgsql security definer set search_path=public as $$
 begin perform am_who(p_code,'{admin}'); update am_op set deleted=true where id=p_id; end $$;
 
