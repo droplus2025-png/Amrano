@@ -1,0 +1,19 @@
+INSTALLATION D'AMRANO
+
+A. Base de données (synchronisation)
+1. Créer un projet sur supabase.com.
+2. Dans amrane.sql, remplacer CHANGEZ-CE-CODE par un long code secret (code du directeur), puis exécuter le fichier dans SQL Editor.
+3. Dans index.html, renseigner URL_DB (Project URL) et KEY_DB (clé anon / publishable, jamais la clé secrète).
+
+B. Mise en ligne (GitHub Pages par exemple)
+4. Publier TOUS les fichiers du dossier au même endroit : index.html, sw.js, manifest.webmanifest et les 4 images .png.
+
+C. Installation sur les téléphones
+5. Android (Chrome) : ouvrir le lien, menu ⋮ > « Installer l'application ».
+   iPhone (Safari) : ouvrir le lien, Partager > « Sur l'écran d'accueil ».
+   L'application s'ouvre ensuite comme une application normale, même sans réseau ; les saisies faites hors connexion sont envoyées dès le retour du réseau.
+
+D. Accès
+- Directeur : code secret. Distributeurs : un code personnel chacun (Réglages > Distributeurs, 4 caractères minimum). Contrôleurs : « Consulter sans code », lecture seule.
+- Attention : la consultation sans code est ouverte à toute personne ayant le lien du site.
+- Après une mise à jour d'index.html, fermer et rouvrir l'application deux fois pour recevoir la nouvelle version.
