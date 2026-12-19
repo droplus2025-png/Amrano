@@ -32,11 +32,13 @@ begin perform am_who(p_code,'{admin}');
  if coalesce(p_op->>'type','') not in ('de','ch','di') or coalesce((p_op->>'q')::numeric,0)<=0 then raise exception 'Saisie invalide'; end if;
  update am_op set d=p_op where id=p_op->>'id'; end $$;
 
-create function am_setcode(p_code text, p_new text) returns integer language sql security definer set search_path=public as $$
- with me as (select * from am_who(p_code,'{admin,dist}')),
- up as (update am_user u set h=sha256(convert_to(p_new,'UTF8')) from me where u.name=me.name and length(p_new) >= case when me.role='admin' then 8 else 4 end returning 1)
- select count(*)::int from up
-$$;
+create function am_setcode(p_code text, p_new text) returns void language plpgsql security definer set search_path=public as $$
+declare u am_user := am_who(p_code,'{admin,dist}');
+begin
+ if length(p_new) < case when u.role='admin' then 8 else 4 end then raise exception 'Code trop court'; end if;
+ update am_user set h=sha256(convert_to(p_new,'UTF8')) where name=u.name;
+exception when unique_violation then raise exception 'Ce code est déjà utilisé';
+end $$;
 
 create function am_del(p_code text, p_id text) returns void language plpgsql security definer set search_path=public as $$
 begin perform am_who(p_code,'{admin}'); update am_op set deleted=true where id=p_id; end $$;
@@ -45,10 +47,14 @@ create function am_ref(p_code text, p_ref jsonb) returns void language plpgsql s
 begin perform am_who(p_code,'{admin}');
  insert into am_ref(id,d) values(p_ref->>'id',p_ref) on conflict(id) do update set d=excluded.d; end $$;
 
-create function am_user(p_code text, p_name text, p_role text, p_new text) returns void language plpgsql security definer set search_path=public as $$
+create or replace function am_user(p_code text, p_name text, p_role text, p_new text) returns void language plpgsql security definer set search_path=public as $$
+declare v_name text := btrim(coalesce(p_name,''));
 begin perform am_who(p_code,'{admin}');
+ if v_name='' or length(v_name)>30 or lower(v_name) in ('contrôleur','controleur') then raise exception 'Nom invalide'; end if;
  if length(p_new)<4 or p_role<>'dist' then raise exception 'Code trop court'; end if;
- insert into am_user values(p_name,p_role,sha256(convert_to(p_new,'UTF8'))); end $$;
+ insert into am_user values(v_name,p_role,sha256(convert_to(p_new,'UTF8')));
+exception when unique_violation then raise exception 'Nom ou code déjà utilisé';
+end $$;
 
 create function am_unuser(p_code text, p_name text) returns void language plpgsql security definer set search_path=public as $$
 begin perform am_who(p_code,'{admin}'); delete from am_user where name=p_name and role<>'admin'; end $$;

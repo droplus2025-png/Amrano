@@ -2,27 +2,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AMRANO</title>
 <meta name="theme-color" content="#0f2a40"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AMRANO">
-<meta name="claude:search" content="AMRANO est une application de suivi de carburant. On y saisit dépotages, chargements, distributions et jaugeages et on suit le niveau des cuves et camions.">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
 --bg:#f2f5f8;--card:#fff;--ink:#0f2233;--mute:#63788a;--line:#e0e7ee;--navy:#0f2a40;--navy2:#16405f;--acc:#f2a900;--accink:#2b1d00;--ok:#1b9455;--bad:#d9453a;--info:#2c6fe0;
 --shadow:0 1px 2px rgba(15,34,51,.06),0 4px 14px rgba(15,34,51,.06);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1722;--card:#12273a;--ink:#e7eff5;--mute:#8da3b4;--line:#223a50;--navy:#0a1d2d;--navy2:#123b58;--ok:#34b274;--bad:#ef6a5f;--info:#5b93f0;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0b1722;--card:#12273a;--ink:#e7eff5;--mute:#8da3b4;--line:#223a50;--navy:#0a1d2d;--navy2:#123b58;--ok:#34b274;--bad:#ef6a5f;--info:#5b93f0;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1722;--card:#12273a;--ink:#e7eff5;--mute:#8da3b4;--line:#223a50;--navy:#0a1d2d;--navy2:#123b58;--ok:#34b274;--bad:#ef6a5f;--info:#5b93f0;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}}
 *{box-sizing:inherit}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:auto;padding:0 14px 48px}
 .top{margin:0 -14px;padding:14px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--acc);color:var(--accink);display:grid;place-items:center;flex:none}
+
 .top .who{flex:1;min-width:0}.mark{display:block;line-height:0;color:#fff;flex:none}.top .who b{font-size:16px}.top .who{line-height:1.25}
 .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 8px;width:200px}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--acc))}.orn i:last-child{background:linear-gradient(270deg,transparent,var(--acc))}.orn b{width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}.top small{color:#b9ccdb}
 .top button{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;padding:10px}
 nav{position:sticky;top:0;z-index:3;margin:0 -14px;padding:10px 14px;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+button{font:inherit;touch-action:manipulation;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap}
 button:active{transform:scale(.98)}button.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}button.sm{padding:7px 10px;font-size:13px;color:var(--mute)}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--acc)}
 label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
 small{color:var(--mute)}h2{margin:0}
@@ -32,7 +30,7 @@ small{color:var(--mute)}h2{margin:0}
 .s-ko{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-color:color-mix(in srgb,var(--bad) 45%,var(--line));box-shadow:inset 4px 0 0 var(--bad),var(--shadow)}
 .s-ms{background:color-mix(in srgb,var(--info) 12%,var(--card));border-color:color-mix(in srgb,var(--info) 45%,var(--line));box-shadow:inset 4px 0 0 var(--info),var(--shadow)}
 .c{cursor:pointer}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.grid .card{margin:0}
-.nm{font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:6px}.nm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm small{font-weight:600;font-size:12px}
+.nm{font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:6px}.nm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ft{flex-wrap:nowrap;height:20px;overflow:hidden}.ft small{overflow:hidden;text-overflow:ellipsis}.ft .tag{font-size:10.5px;padding:1px 7px;flex:none}.tag.ms{background:var(--info)}.num{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;margin:2px 0 6px}.num small{font-size:13px;font-weight:600}
 .gauge{height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;margin-bottom:6px}.gauge i{display:block;height:100%;border-radius:5px;background:var(--g,var(--ok))}
 .r2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:13px}.r2 small,.tag{white-space:nowrap}
@@ -47,14 +45,14 @@ small{color:var(--mute)}h2{margin:0}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
 .tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}
 .tl{display:grid;grid-template-columns:52px 1fr 1fr auto;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .logo{width:64px;height:64px;border-radius:20px;margin:auto}.login .mark{color:var(--ink);margin:0 auto}
+.login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .mark{color:var(--ink);margin:0 auto}
 .ov{position:fixed;inset:0;background:rgba(7,18,28,.55);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .dlg{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 .dlg .card{box-shadow:none}.dlg.bad{background:var(--bad);color:#fff;text-align:center;border-radius:20px;margin:auto 12px;width:auto}.dlg.bad button{width:100%}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 #msg{color:var(--bad);font-weight:600;margin:8px 0}#msg:empty{display:none}
-summary{cursor:pointer;font-weight:600}.okt{color:var(--ok);font-weight:600}
+.okt{color:var(--ok);font-weight:600}
 .meta{font-size:12px;color:var(--mute)}
 .opc{padding:0;overflow:hidden;border-top:3px solid var(--c)}.opc.nc{border-color:var(--bad)}
 .ophd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--c) 9%,var(--card))}.ophd .when{margin-left:auto;font-size:12px;color:var(--mute)}
@@ -87,7 +85,7 @@ const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',ja:'Jaugeage'}, ROLE=
 const K={tank:'Cuves',truck:'Camions citernes',dest:'Types d’avions et moteurs'};
 const IC={de:'<path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/>',ch:'<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>',di:'<path fill="currentColor" stroke="none" d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-1.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-3.5l8 1.5z"/>',ja:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',tank:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 7v10M17 7v10"/>',truck:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-2M2 16h2M9 16h4"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>'};
 const MARK=w=>`<svg viewBox="0 0 100 100" width="${w}" height="${w}" role="img" aria-label="AMRANO" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50,6 A44,44 0 1 1 20,82" stroke="#f2a900" stroke-width="5"/><path d="M24,76 L50,24 L76,76"/><path d="M30,76 V38 L50,60 L70,38 V76" stroke-opacity=".8"/><path d="M34,74 V30 L66,74 V30" stroke-opacity=".45"/><path d="M54,36 H61 Q70,36 70,44 Q70,52 61,52 H54 M59,52 L71,68" stroke="#f2a900" stroke-width="3.2"/></svg>`;
-const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd35c"/><stop offset="1" stop-color="#e08f00"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f6"/><stop offset=".5" stop-color="#cbd4db"/><stop offset="1" stop-color="#9fadb8"/></linearGradient></defs></svg>';
+const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#d98200"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fa"/><stop offset=".3" stop-color="#dde3e8"/><stop offset=".65" stop-color="#b4c0c9"/><stop offset="1" stop-color="#8795a0"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6eefb"/><stop offset="1" stop-color="#73aed0"/></linearGradient></defs></svg>';
 const svg=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const mk=(kind,type,num,cap=0,init=0,cal=null)=>({id:kind+num,kind,type,num,cap,init,cal});
 const SEED=[...[1,2,3,4,5].map(n=>mk('tank','Station S1','S1-C'+n,100000,0,T[0])),mk('tank','Station S2','S2-C1',50000,0,T[1]),mk('tank','Station S2','S2-C2',50000,0,T[1]),
@@ -100,21 +98,24 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=v=>Math.round(v).toLocaleString('fr-FR');
 const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[]}), Q=get('am_queue',[]), last=get('am_last',{}), tab='', note='', modal=null, cur=null, editId=null, skip=null;
-D.refs.forEach(r=>{if(r.kind==='truck'&&/^Mercedes /.test(r.type))r.type='Mercedes'});
 
 async function rpc(f,a){const r=await fetch(URL_DB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY_DB,Authorization:'Bearer '+KEY_DB,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,...a})});
- const t=await r.text(), j=t?JSON.parse(t):null; if(!r.ok){const e=Error(j?.message||r.status);e.refus=r.status<500;throw e}return j}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok){const e=Error(j?.message||r.status);e.st=r.status;e.refus=[400,401,403,404,409,422].includes(r.status);throw e}return j}
 const save=()=>{put('am_data',D);put('am_queue',Q);put('am_me',me);put('am_code',code);put('am_last',last)};
 let busy=false;
 async function sync(){if(DEMO||!me||busy)return;busy=true;const before=JSON.stringify([D,me,Q.length,note]);
  try{while(Q.length){try{await rpc(Q[0].f,Q[0].a)}catch(e){if(!e.refus)throw e;note='Refusé par le serveur : '+e.message}Q.shift();save()}
-  const r=await rpc('am_pull',{});D=r.data;me=r.me;save()}
- catch(e){if(e.refus){note=e.message;me=null;save()}}
+  const r=await rpc('am_pull',{});if(!Q.length)D=r.data;me=r.me;save()}
+ catch(e){if([400,401,403].includes(e.st)){note=e.message;me=null;save()}}
  busy=false;
- if(before!==JSON.stringify([D,me,Q.length,note])&&!modal&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render()}
+ if(before!==JSON.stringify([D,me,Q.length,note]))soft()}
+function soft(){if(!modal&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render()}
 function send(f,a){if(!DEMO)Q.push({f,a});save();render();sync()}
 
 const ref=id=>D.refs.find(r=>r.id===id);
+// Camion dont le dernier chargement contenait de l’eau : bloqué jusqu’à un jaugeage du directeur
+const nonconf=id=>{const l=D.ops.filter(o=>o.type==='ch'&&o.dst===id&&o.eau==='pos').pop();return !!l&&!D.ops.some(o=>o.type==='ja'&&o.dst===id&&o.at>l.at)};
 const full=r=>{if(r.kind==='dest')return r.type;const m=r.kind==='tank'&&r.num.match(/^S(\d+)-C(\d+)$/);return m?`Station ${m[1]} Cuve ${m[2]}`:r.type+' '+r.num};
 const name=id=>{const r=ref(id);return r?full(r):id};
 const nm2=id=>{const r=ref(id);return r?(r.kind==='tank'?r.num.replace(/-/g,''):full(r)):id};
@@ -126,7 +127,7 @@ const opts=(k,f=()=>1)=>O(D.refs.filter(r=>r.kind===k&&!r.off&&f(r)).map(r=>[r.i
 const types=k=>[...new Set(D.refs.filter(r=>r.kind===k&&!r.off).map(r=>r.type))];
 const sel=(nm,list,lbl)=>`<label>${lbl}<select name="${nm}" required>${list}</select></label>`;
 const inp=(nm,ph,x='')=>`<input name="${nm}" placeholder="${ph}" aria-label="${ph}" required ${x}>`;
-const nin=(nm,ph,x='')=>inp(nm,ph,`type="number" inputmode="decimal" step="any" ${x}`);
+const nin=(nm,ph,x='')=>inp(nm,ph,`type="number" inputmode="${/step="1"/.test(x)?'numeric':'decimal'}" ${/step=/.test(x)?'':'step="any" '}${x}`);
 const lt=d=>{const x=new Date(d);return ymd(x)+'T'+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
 const when=o=>new Date(o.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
@@ -162,16 +163,40 @@ function opCard(o,adm){const pos=o.eau==='pos',ja=o.type==='ja';
  return `<div class="card opc t-${o.type}${pos?' nc':''}"><div class="ophd"><span class="ic">${svg(o.type,16)}</span><b>${TT[o.type]}</b>${pos?'<span class="tag">Non conforme</span>':''}<span class="when">${when(o)}</span></div>
  <div class="flow">${nd(a)}<div class="arw"><span>${n(o.q)} L</span></div>${nd(b)}</div>${chips}
  <div class="meta r2"><span><i class="av">${esc((o.by||'?')[0].toUpperCase())}</i>${esc(o.by)}</span>${adm?`<span>${ja?'':`<button class="sm" data-edit="${esc(o.id)}">Modifier</button> `}<button class="sm" data-del="${esc(o.id)}">Supprimer</button></span>`:''}</div></div>`}
-function shape(r,s){const tk=r.kind==='tank',p=Math.max(0,Math.min(1,s/r.cap||0)),k=r.id.replace(/\W/g,''),bx=tk?12:66,by=tk?26:24,bw=tk?196:168,bh=46,fy=by+bh*(1-p),cx=bx+bw/2;
- const rim=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="23"`;
- const back=tk?`<rect x="6" y="81" width="208" height="5" rx="1" fill="#aeb6bd"/>${[40,102,164].map(x=>`<rect x="${x}" y="70" width="16" height="12" fill="#8f9ca6"/>`).join('')}<path d="M22 16H198M22 21H198" stroke="#e5a500" stroke-width="2"/><path d="${[22,44,66,88,132,154,176,198].map(x=>`M${x} 16v10`).join('')}" stroke="#e5a500" stroke-width="2"/><rect x="96" y="19" width="22" height="8" rx="2" fill="#aab5be" stroke="#5f707d"/>`
-  :`<rect x="6" y="72" width="228" height="7" rx="2" fill="#3a4651"/><rect x="72" y="73" width="28" height="11" rx="5" fill="#aab5be" stroke="#5f707d"/><rect x="140" y="17" width="26" height="8" rx="2" fill="#aab5be" stroke="#5f707d"/><path d="M76 24v-5M110 24v-5M200 24v-5M76 19h124" stroke="#8a97a2" stroke-width="1.5"/>`;
-const cc=r.type==='Scania'?['#ffffff','#7a8793']:r.num==='606903'?['#1f5b3a','#123a25']:['#f08a00','#a85b00'];
- const cab=tk?'':`<polygon points="8,72 8,54 16,41 52,41 58,49 58,72" fill="${cc[0]}" stroke="${cc[1]}" stroke-width="1.5"/><polygon points="20,44 36,44 36,56 14,56" fill="#9fd3ee" stroke="${cc[1]}"/><rect x="40" y="46" width="13" height="22" rx="2" fill="none" stroke="${cc[1]}" opacity=".7"/><rect x="3" y="63" width="7" height="9" rx="1" fill="#2b343c"/><rect x="4" y="58" width="4" height="4" rx="1" fill="#ffd35c"/><rect x="56" y="50" width="3" height="8" rx="1" fill="#2b343c"/>`;
- const wheels=tk?'':[30,178,208].map(x=>`<circle cx="${x}" cy="86" r="12" fill="#1f262c"/><circle cx="${x}" cy="86" r="5" fill="#cfd6dc"/>`).join('');
- return `<svg class="shp" viewBox="${tk?'0 0 220 92':'0 0 240 102'}" role="img" aria-label="${esc(full(r))} : ${n(s)} L">${back}${cab}<clipPath id="c${k}">${rim}/></clipPath>${rim} fill="url(#gM)"/><g clip-path="url(#c${k})"><rect x="${bx}" y="${fy}" width="${bw}" height="${bh*p+1}" fill="url(#gF)"/>${p>0&&p<1?`<rect x="${bx}" y="${fy}" width="${bw}" height="2" fill="#fff" opacity=".55"/>`:''}${[1,2,3,4].map(i=>`<rect x="${bx+bw*i/5}" y="${by}" width="1" height="${bh}" fill="#000" opacity=".13"/>`).join('')}</g>${rim} fill="none" stroke="#5f707d" stroke-width="1.5"/><rect x="${bx+16}" y="${by+4}" width="${bw-32}" height="5" rx="2.5" fill="#fff" opacity=".4"/>${wheels}<text x="${cx}" y="${by+bh/2+8}" text-anchor="middle" font-size="22" font-weight="800" fill="${s<0?'#b3261e':'#10212e'}" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif">${n(s)} L</text></svg>`}
+// Niveau réel d’un liquide dans un cylindre horizontal : fraction du volume -> fraction de la hauteur
+const lvl=p=>{if(!(p>0))return 0;if(p>=1)return 1;let a=0,b=1;for(let i=0;i<22;i++){const t=(a+b)/2,h=2*t,A=Math.acos(1-h)-(1-h)*Math.sqrt(Math.max(0,2*h-h*h));A/Math.PI<p?a=t:b=t}return(a+b)/2};
+const caps=(x0,y0,x1,y1,e)=>{const r=(y1-y0)/2;return `M${x0+e} ${y0}H${x1-e}A${e} ${r} 0 0 1 ${x1-e} ${y1}H${x0+e}A${e} ${r} 0 0 1 ${x0+e} ${y0}Z`};
+let uid=0;
+const wheel=x=>`<circle cx="${x}" cy="88" r="12" fill="#1b2026"/><circle cx="${x}" cy="88" r="12" fill="none" stroke="#3a444d" stroke-width="1.2"/><circle cx="${x}" cy="88" r="7.5" fill="url(#gM)" stroke="#6d7b86"/>${[0,72,144,216,288].map(a=>`<circle cx="${(x+5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(88+5*Math.sin(a*Math.PI/180)).toFixed(1)}" r=".9" fill="#6d7b86"/>`).join('')}<circle cx="${x}" cy="88" r="2.4" fill="#5a6770"/>`;
+// Cabine vue de côté, avant à gauche. Mercedes anciens : orange ; Actros (606903) : vert foncé ; Scania : blanche, plus petite
+function cab(r){const sc=r.type==='Scania',ac=r.num==='606903',c=sc?['#f8f9fa','#7a8793']:ac?['#1f5b3a','#123a25']:['#f08a00','#a85b00'],L=c[1];
+ const mirror=y=>`<path d="M9 ${y+4}H4" stroke="#1f262c" stroke-width="1.5"/><rect x="0" y="${y}" width="5" height="12" rx="1.5" fill="#1f262c"/>`;
+ const arch='<path d="M19 82a15 15 0 0 1 30 0z" fill="#161c21"/>';
+ let b,w,xe;
+ if(sc){xe=62;
+  b=`<path d="M8 80V54L13 45Q16 40 24 38H56Q62 38 62 44V80Z" fill="${c[0]}" stroke="${L}" stroke-width="1.5"/><path d="M8 67H62" stroke="#c8352b" stroke-width="3"/>`;
+  w=`<path d="M16 54L22 43H54Q57 43 57 46V54Z" fill="url(#gG)" stroke="${L}"/><rect x="22" y="42" width="36" height="37" rx="3" fill="none" stroke="${L}" opacity=".6"/><rect x="48" y="60" width="6" height="2" rx="1" fill="${L}"/><rect x="6" y="58" width="5" height="7" rx="2" fill="#ffe28a" stroke="#8a6d00"/><rect x="2" y="72" width="10" height="8" rx="2" fill="#2f3a44"/>${mirror(42)}`}
+ else if(ac){xe=72;
+  b=`<path d="M7 80V50L12 42Q15 38 24 30Q27 27 32 27H64Q72 27 72 35V80Z" fill="${c[0]}" stroke="${L}" stroke-width="1.5"/><path d="M20 31H48" stroke="#0b2415" stroke-width="3" stroke-linecap="round"/><rect x="18" y="76" width="46" height="4" fill="${L}"/>`;
+  w=`<path d="M15 58L25 36H62Q66 36 66 40V58Z" fill="url(#gG)" stroke="${L}"/><rect x="26" y="34" width="42" height="44" rx="3" fill="none" stroke="${L}" opacity=".6"/><rect x="56" y="62" width="7" height="2" rx="1" fill="#0b2415"/><rect x="5" y="60" width="7" height="5" rx="2" fill="#fff6c8" stroke="#8a8a6a"/><rect x="3" y="67" width="5" height="9" fill="#2b343c"/><rect x="1" y="74" width="11" height="7" rx="2" fill="#2f3a44"/>${mirror(36)}`}
+ else{xe=68;
+  b=`<path d="M7 80V42Q7 35 14 35H60Q68 35 68 43V80Z" fill="${c[0]}" stroke="${L}" stroke-width="1.5"/><rect x="6" y="30" width="42" height="5" rx="2" fill="${L}"/>`;
+  w=`<path d="M24 40H56Q60 40 60 44V57H24Z" fill="url(#gG)" stroke="${L}"/><path d="M11 40H21V57H11Z" fill="url(#gG)" stroke="${L}"/><rect x="22" y="38" width="40" height="40" rx="2" fill="none" stroke="${L}" opacity=".6"/><rect x="54" y="62" width="6" height="2" rx="1" fill="${L}"/><rect x="26" y="78" width="30" height="3" fill="#39434c"/><rect x="4" y="58" width="5" height="8" rx="2" fill="#ffe28a" stroke="#8a6d00"/><rect x="1" y="70" width="10" height="8" rx="2" fill="#2f3a44"/>${mirror(44)}`}
+ return{xe,body:arch+b+w+`<path d="${b.match(/d="([^"]+)"/)[1]}" fill="url(#gS)"/>`}}
+function shape(r,s){const tk=r.kind==='tank',p=Math.max(0,Math.min(1,s/r.cap||0)),k='k'+(++uid),neg=s<0,
+ x0=tk?12:82,x1=tk?228:254,y0=tk?22:20,y1=tk?76:74,e=tk?14:16,w=x1-x0,fy=y1-(y1-y0)*lvl(p),cx=x0+w/2,body=caps(x0,y0,x1,y1,e);
+ let back='',front='',vb;
+ if(tk){vb='0 0 240 100';
+  back=`<rect x="6" y="88" width="228" height="7" rx="2" fill="#9aa4ac"/>${['M36 90L46 66H82L92 90Z','M148 90L158 66H194L204 90Z'].map(d=>`<path d="${d}" fill="#b9bfc4" stroke="#8a939a"/>`).join('')}<path d="M114 ${y1}V87" stroke="#6d7b86" stroke-width="4"/><rect x="108" y="84" width="12" height="4" rx="1" fill="#5a6770"/><circle cx="114" cy="80" r="4.5" fill="#c0392b" stroke="#7d221a"/>`;
+  front=`<rect x="${cx-12}" y="${y0-7}" width="24" height="8" rx="3" fill="#aab5be" stroke="#5f707d"/><circle cx="${cx}" cy="${y0-3}" r="2" fill="#5f707d"/><path d="M${x1-36} ${y0}V${y0-13}h9" fill="none" stroke="#6d7b86" stroke-width="2.5"/><path d="M${x0+26} ${y0-9}H${x1-26}${[0,1,2,3,4,5,6,7,8].map(i=>`M${x0+26+i*(w-52)/8} ${y0-9}V${y0}`).join('')}" stroke="#8a97a2" stroke-width="1.3" fill="none"/>`}
+ else{const c=cab(r);vb='0 0 262 108';
+  const bh=[w/3,2*w/3].map(d=>x0+d);
+  back=`<rect x="${c.xe+2}" y="16" width="4" height="62" rx="2" fill="#8f9ca6"/><rect x="8" y="78" width="248" height="6" rx="2" fill="#2f3a44"/><rect x="100" y="84" width="46" height="11" rx="3" fill="url(#gM)" stroke="#6d7b86"/>${[100,150,205,238].map(x=>`<rect x="${x}" y="70" width="10" height="9" fill="#2f3a44"/>`).join('')}${[192,224].map(x=>`<path d="M${x-15} 82a15 15 0 0 1 30 0z" fill="#161c21"/>`).join('')}<rect x="237" y="82" width="3" height="13" fill="#1b2026"/><rect x="250" y="80" width="8" height="9" rx="2" fill="#2f3a44"/><rect x="252" y="66" width="4" height="7" rx="1" fill="#d33"/><rect x="${x1-14}" y="62" width="14" height="9" rx="2" fill="url(#gM)" stroke="#5f707d"/>${c.body}`;
+  front=`${bh.map(x=>`<path d="M${x} ${y0}V${y1}" stroke="#44525e" stroke-width="1.2" opacity=".45"/>`).join('')}${[x0+w/6,x0+w/2,x0+5*w/6].map(x=>`<rect x="${x-8}" y="${y0-6}" width="16" height="7" rx="3" fill="#aab5be" stroke="#5f707d"/><circle cx="${x}" cy="${y0-2.5}" r="1.8" fill="#5f707d"/>`).join('')}<path d="M${x0+14} ${y0-9}H${x1-14}" stroke="#8a97a2" stroke-width="1.3"/>${[0,1,2,3,4].map(i=>`<path d="M${x0+14+i*(w-28)/4} ${y0-9}V${y0-1}" stroke="#8a97a2" stroke-width="1.3"/>`).join('')}${[34,190,222].map(wheel).join('')}`}
+ const seams=tk?[1,2,3,4,5].map(i=>`<rect x="${x0+w*i/6}" y="${y0}" width="1" height="${y1-y0}" fill="#000" opacity=".12"/>`).join(''):'';
+ return `<svg class="shp" viewBox="${vb}" role="img" aria-label="${esc(full(r))} : ${n(s)} L">${back}<clipPath id="${k}"><path d="${body}"/></clipPath><path d="${body}" fill="url(#gM)"/><g clip-path="url(#${k})"><rect x="${x0}" y="${fy}" width="${w}" height="${y1-fy+1}" fill="url(#gF)"/>${p>0&&p<1?`<rect x="${x0}" y="${fy}" width="${w}" height="1.6" fill="#fff" opacity=".7"/>`:''}${seams}<rect x="${x0}" y="${y0}" width="${w}" height="${y1-y0}" fill="url(#gS)"/></g><path d="${body}" fill="none" stroke="#5f707d" stroke-width="1.5"/><rect x="${x0+16}" y="${y0+4}" width="${w-32}" height="3.5" rx="1.75" fill="#fff" opacity=".4"/>${front}<text x="${cx}" y="${(y0+y1)/2+8}" text-anchor="middle" font-size="22" font-weight="800" fill="${neg?'#b3261e':'#10212e'}" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif">${n(s)} L</text></svg>`}
 function tile(r,t,adm){const s=stock(r.id,t),st=t?'':'s-'+(r.st||'ok'),pct=Math.max(0,Math.round(s/r.cap*100||0));
- const tag=!t&&r.st&&r.st!=='ok'?`<span class="tag${r.st==='ms'?' ms':''}">${r.kind==='tank'?'[Indisponible]':r.st==='ms'?'Mission':'Indisponible'}</span>`:'';
+ const tag=!t&&r.st&&r.st!=='ok'?`<span class="tag${r.st==='ms'?' ms':''}">${r.kind==='tank'?'[Indisponible]':r.st==='ms'?'Mission':'Indisponible'}</span>`:!t&&r.kind==='truck'&&nonconf(r.id)?'<span class="tag">Eau 🚫</span>':'';
  return `<div class="card ${st}${adm&&!t?' c':''}" ${t||!adm?'':`data-card="${esc(r.id)}"`}><div class="nm"><span>${esc(full(r))}</span></div>${shape(r,s)}<div class="r2 ft"><small>${pct} %</small>${tag||`<small>${n(r.cap)} L</small>`}</div></div>`}
 function levels(t,adm){const sum=k=>n(D.refs.filter(r=>r.kind===k&&!r.off).reduce((s,r)=>s+stock(r.id,t),0));
  const tk=D.refs.filter(r=>r.kind==='tank'&&!r.off),tr=D.refs.filter(r=>r.kind==='truck'&&!r.off);
@@ -193,12 +218,13 @@ function fields(k,r){const i=(nm,ph,x='')=>`<input name="${nm}" placeholder="${p
  return i('type',k==='tank'?'Station':'Type')+(k==='dest'?'':i('num','Numéro')+i('cap','Capacité (L)','type="number" min="0"')+`<input name="init" type="number" min="0" placeholder="Stock initial (L)" aria-label="Stock initial" value="${esc(r.init)}">`)}
 
 function render(){
+ armed=null;D.ops.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
  if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(128)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
   :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p></div>`;return}
  const adm=me.role==='admin', dist=me.role==='dist';
  const tabs=['stock','de','ch','di','hi','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
- let h=`<div class="top"><span class="mark">${MARK(54)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
+ let h=`<div class="top"><span class="mark">${MARK(54)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
   +(dist?'':`<nav>${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
  if(dist)h+=`<div class="tiles"><button class="tile ch" data-open="ch">${svg('ch',34)}Chargement</button><button class="tile di" data-open="di">${svg('di',34)}Distribution</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
@@ -222,7 +248,7 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
  const mid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),fail=m=>{note=m;mm(m)};
  if(f.id==='login'){code=v.c;me=null;return rpc('am_pull',{}).then(r=>{me=r.me;D=r.data;Q=[];save();render()}).catch(x=>{note=x.message;render()})}
  if(f.id==='op'){const ed=modal==='ed'?D.ops.find(x=>x.id===editId):null,q=+v.q,src=tab==='ch'&&v.mode==='t'?v.tsrc:v.src;skip=ed?.id;
-  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':tab!=='de'&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
+  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&tab!=='de'&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du directeur.':tab!=='de'&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
   skip=null;if(err)return fail(err);
   const op={id:ed?ed.id:mid(),type:tab,at:ed?new Date(v.at).toISOString():new Date().toISOString(),src:tab==='de'?'':src,dst:tab==='di'?'':v.dst,q,by:ed?ed.by:me.name};
   if(tab==='de')op.bl=v.bl.trim().toUpperCase();
@@ -237,8 +263,8 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
   r.st=v.s;modal=null;if(op)send('am_push',{p_op:op});return send('am_ref',{p_ref:r})}
  if(f.id==='pw'){const pm=(m,ok)=>{const e=$('#pwm');e.textContent=m;e.className=ok?'okt':'neg'};
   if(v.a!==v.b)return pm('Les deux codes sont différents.');if(v.a===code)return pm('Choisissez un code différent de l’actuel.');
-  return rpc('am_setcode',{p_new:v.a}).then(r=>{if(r!==1)return pm('Code refusé : 8 caractères minimum.');code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(/duplicate|unique/i.test(x.message)?'Ce code est déjà utilisé.':x.message))}
- if(f.id==='user'){f.reset();return send('am_user',{p_name:v.name,p_role:'dist',p_new:v.code})}
+  return rpc('am_setcode',{p_new:v.a}).then(()=>{code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(x.message))}
+ if(f.id==='user'){f.reset();return send('am_user',{p_name:v.name.trim(),p_role:'dist',p_new:v.code})}
  const r=f.dataset.ref?ref(f.dataset.ref):mk(f.dataset.new,'','x'+Date.now());
  Object.assign(r,v,{cap:+v.cap||0,init:+v.init||0});if(!f.dataset.ref)D.refs.push(r);send('am_ref',{p_ref:r})};
 let armed;
@@ -257,6 +283,6 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
   D.users=D.users.filter(u=>u.name!==key);return send('am_unuser',{p_name:key})}
  render()};
 addEventListener('storage',()=>{D=get('am_data',D);render()});
-addEventListener('online',sync);setInterval(sync,10000);render();sync();
+addEventListener('online',sync);addEventListener('offline',soft);setInterval(sync,10000);render();sync();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

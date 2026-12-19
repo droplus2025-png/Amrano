@@ -16,9 +16,9 @@ C. Installation sur les téléphones
 D. Accès
 - Directeur : code secret. Distributeurs : un code personnel chacun (Réglages > Distributeurs, 4 caractères minimum). Contrôleurs : « Consulter sans code », lecture seule.
 - Attention : la consultation sans code est ouverte à toute personne ayant le lien du site.
-- Après une mise à jour d'index.html, fermer et rouvrir l'application deux fois pour recevoir la nouvelle version.
+- Après une mise à jour des fichiers, fermer et rouvrir l'application (une à deux fois) pour recevoir la nouvelle version.
+- Un camion dont le dernier chargement contient de l'eau (positif) est bloqué (chargement et distribution) jusqu'à un jaugeage du directeur.
 
 E. Changer le code du directeur
-- Dans l'application : Réglages > Mon code secret (8 caractères minimum). Si amrane.sql a été exécuté avant cette version, exécuter d'abord maj.sql.
+- Dans l'application : Réglages > Mon code secret (8 caractères minimum). Si amrane.sql a été exécuté avant cette version, exécuter maj.sql (une fois, il met aussi à jour l'ajout des distributeurs).
 - Le code par défaut (CHANGEZ-CE-CODE) est connu de toute personne ayant reçu ce dossier : le changer immédiatement.
-- Dans l'éditeur SQL de Supabase : sélectionner tout le texte (Tout sélectionner) avant d'appuyer sur Run, pour que le script soit exécuté en entier.
