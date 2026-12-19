@@ -36,9 +36,10 @@ begin perform am_who(p_code,'{admin}');
  update am_op set d=p_op where id=p_op->>'id'; end $$;
 
 create function am_setcode(p_code text, p_new text) returns void language plpgsql security definer set search_path=public as $$
-declare u am_user := am_who(p_code,'{admin,dist}');
+declare u am_user := am_who(p_code,'{admin,dist}'); mn int;
 begin
- if length(p_new) < case when u.role='admin' then 8 else 4 end then raise exception 'Code trop court'; end if;
+ mn := case when u.role='admin' then 8 else 4 end;
+ if length(p_new) < mn then raise exception 'Code trop court'; end if;
  update am_user set h=sha256(convert_to(p_new,'UTF8')) where name=u.name;
 exception when unique_violation then raise exception 'Ce code est déjà utilisé';
 end $$;

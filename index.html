@@ -16,7 +16,7 @@ main{max-width:640px;margin:auto;padding:0 14px 48px}
 .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 8px;width:200px}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--acc))}.orn i:last-child{background:linear-gradient(270deg,transparent,var(--acc))}.orn b{width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}.top small{color:#b9ccdb}
 .top button{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;padding:10px}
 nav{position:sticky;top:0;z-index:3;margin:0 -14px;padding:10px 14px;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+nav.fill button{flex:1;padding:10px 4px;text-align:center}nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 button{font:inherit;touch-action:manipulation;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap}
 button:active{transform:scale(.98)}button.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}button.sm{padding:7px 10px;font-size:13px;color:var(--mute)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
@@ -35,7 +35,7 @@ small{color:var(--mute)}h2{margin:0}
 .gauge{height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;margin-bottom:6px}.gauge i{display:block;height:100%;border-radius:5px;background:var(--g,var(--ok))}
 .r2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:13px}.r2 small,.tag{white-space:nowrap}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bad);color:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stats .card{margin:0}.stats small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stats .card{padding:12px 8px;text-align:center}.stats .num{font-size:17px;white-space:nowrap}.stats .num small{font-size:11px}.stats .card{margin:0}.stats small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .form{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fs{border:0;padding:0;margin:0;min-width:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label,.pick{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
 .seg .n:has(:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.seg .p:has(:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
@@ -43,7 +43,7 @@ small{color:var(--mute)}h2{margin:0}
 .t-as{--c:#2f6f9f}.t-de{--c:#5b6bd6}.t-ch{--c:#c97a00}.t-di{--c:#178a4c}.t-ja{--c:#4a6b85}
 .neg{color:var(--bad)}.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:1px 8px;font-size:12px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}.tile.as{background:#2f6f9f;grid-column:1/-1;padding:18px 10px}
+.tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}.tile.as{background:#2f6f9f}.tiles.t3{grid-template-columns:repeat(3,1fr);gap:8px}.t3 .tile{padding:20px 2px;font-size:13.5px;font-weight:700;min-width:0}
 .tl{display:grid;grid-template-columns:52px 1fr 1fr auto;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .mark{color:var(--ink);margin:0 auto}
 .ov{position:fixed;inset:0;background:rgba(7,18,28,.55);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
@@ -204,9 +204,9 @@ function shape(r,s){const tk=r.kind==='tank',p=Math.max(0,Math.min(1,s/r.cap||0)
 function tile(r,t,adm){const s=stock(r.id,t),st=t?'':'s-'+(r.st||'ok'),pct=Math.max(0,Math.round(s/r.cap*100||0));
  const tag=!t&&r.st&&r.st!=='ok'?`<span class="tag${r.st==='ms'?' ms':''}">${r.kind==='tank'?'[Indisponible]':r.st==='ms'?'Mission':'Indisponible'}</span>`:!t&&r.kind==='truck'&&nonconf(r.id)?'<span class="tag">Eau 🚫</span>':'';
  return `<div class="card ${st}${adm&&!t?' c':''}" ${t||!adm?'':`data-card="${esc(r.id)}"`}><div class="nm"><span>${esc(full(r))}</span></div>${shape(r,s)}<div class="r2 ft"><small>${pct} %</small>${tag||`<small>${n(r.cap)} L</small>`}</div></div>`}
-function levels(t,adm){const sum=k=>n(D.refs.filter(r=>r.kind===k&&!r.off).reduce((s,r)=>s+stock(r.id,t),0));
+function levels(t,adm){const raw=k=>D.refs.filter(r=>r.kind===k&&!r.off).reduce((s,r)=>s+stock(r.id,t),0),sum=k=>n(raw(k));
  const tk=D.refs.filter(r=>r.kind==='tank'&&!r.off),tr=D.refs.filter(r=>r.kind==='truck'&&!r.off);
- return `<div class="stats"><div class="card"><small>Cuves</small><div class="num">${sum('tank')} <small>L</small></div></div><div class="card"><small>Camions</small><div class="num">${sum('truck')} <small>L</small></div></div></div>`
+ return `<div class="stats"><div class="card"><small>Cuves</small><div class="num">${sum('tank')} <small>L</small></div></div><div class="card"><small>Citernes</small><div class="num">${sum('truck')} <small>L</small></div></div><div class="card"><small>Total</small><div class="num">${n(raw('tank')+raw('truck'))} <small>L</small></div></div></div>`
   +types('tank').map(s=>`<div class="sec"><span>${esc(slabel(s))}</span></div><div class="grid">${tk.filter(r=>r.type===s).map(r=>tile(r,t,adm)).join('')}</div>`).join('')
   +`<div class="sec"><span>Camions citernes</span></div><div class="grid">${tr.map(r=>tile(r,t,adm)).join('')}</div>`}
 function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1);
@@ -251,8 +251,8 @@ function render(){
  const tabs=me.role==='viewer'?['stock','hi','sit']:['stock','de','ch','di','as','hi','sit','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
  let h=`<div class="top"><span class="mark">${MARK(54)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
-  +(dist?'':`<nav>${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
- if(dist)h+=`<div class="tiles"><button class="tile ch" data-open="ch">${svg('ch',34)}Chargement</button><button class="tile di" data-open="di">${svg('di',34)}Distribution</button><button class="tile as" data-open="as">${svg('as',34)}Aspiration</button></div>`+today();
+  +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
+ if(dist)h+=`<div class="tiles t3"><button class="tile ch" data-open="ch">${svg('ch',28)}Chargement</button><button class="tile di" data-open="di">${svg('di',28)}Distribution</button><button class="tile as" data-open="as">${svg('as',28)}Aspiration</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
  else if(tab==='hi')h+=me.role==='viewer'?histV():hist();
  else if(tab==='sit')h+=situ(adm);
@@ -288,7 +288,7 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
   if(v.q!==''){const q=+v.q;if(v.h&&isNaN(litres(r,+v.h)))return fail('Hauteur hors barème.');if(!r.cal&&q>r.cap)return fail('Valeur supérieure à la capacité.');
    op={id:mid(),type:'ja',at:new Date().toISOString(),src:'',dst:cur,q,cm:v.h?+v.h:null,ecart:q-stock(cur),by:me.name};D.ops.push(op)}
   r.st=v.s;modal=null;if(op)send('am_push',{p_op:op});return send('am_ref',{p_ref:r})}
- if(f.id==='sit'){const t=v.t.replace(/\r/g,'').trimEnd(),L=D.sit||(D.sit=[]),x=L.find(z=>z.day===day);x?x.txt=t:L.push({day,txt:t});return send('am_sit',{p_day:day,p_txt:t})}
+ if(f.id==='sit'){const t=v.t.replace(/\r/g,'').trimEnd(),L=D.sit||(D.sit=[]),x=L.find(z=>z.day===day);x?x.txt=t:L.push({day,txt:t});return send('am_sit_set',{p_day:day,p_txt:t})}
  if(f.id==='pw'){const pm=(m,ok)=>{const e=$('#pwm');e.textContent=m;e.className=ok?'okt':'neg'};
   if(v.a!==v.b)return pm('Les deux codes sont différents.');if(v.a===code)return pm('Choisissez un code différent de l’actuel.');
   return rpc('am_setcode',{p_new:v.a}).then(()=>{code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(x.message))}
