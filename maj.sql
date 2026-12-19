@@ -6,6 +6,7 @@ drop function if exists am_pull(text);
 drop function if exists am_push(text,jsonb);
 drop function if exists am_edit(text,jsonb);
 drop function if exists am_sit_set(text,date,text);
+drop function if exists am_ver(text);
 
 create function am_setcode(p_code text, p_new text) returns void language plpgsql security definer set search_path=public as $$
 declare u am_user := am_who(p_code,'{admin,dist}'); mn int;
@@ -53,6 +54,14 @@ create function am_sit_set(p_code text, p_day date, p_txt text) returns void lan
 begin perform am_who(p_code,'{admin}');
  if p_day is null or length(coalesce(p_txt,''))>4000 then raise exception 'Saisie invalide'; end if;
  insert into am_sit(day,txt) values(p_day,coalesce(p_txt,'')) on conflict (day) do update set txt=excluded.txt; end $$;
+
+create function am_ver(p_code text) returns text language plpgsql security definer set search_path=public as $$
+begin
+ if coalesce(p_code,'')<>'' then perform am_who(p_code,'{admin,dist}'); end if;
+ return (select coalesce(sum(hashtext(d::text)),0)||':'||count(*) from am_op where not deleted)||'/'
+  ||(select coalesce(sum(hashtext(d::text)),0)||':'||count(*) from am_ref)||'/'
+  ||(select coalesce(sum(hashtext(day::text||txt)),0) from am_sit)||'/'
+  ||(select count(*) from am_user); end $$;
 
 -- Secours : si vous avez perdu le code du directeur, le remplacer directement ici (remplacer NOUVEAU-CODE-LONG) :
 -- update am_user set h=sha256(convert_to('NOUVEAU-CODE-LONG','UTF8')) where role='admin';

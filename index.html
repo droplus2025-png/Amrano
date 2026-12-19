@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AMRANO</title>
+<title>AMRANE</title>
 <meta name="theme-color" content="#0f2a40"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AMRANO">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
@@ -32,7 +32,6 @@ small{color:var(--mute)}h2{margin:0}
 .c{cursor:pointer}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.grid .card{margin:0}
 .nm{font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:6px}.nm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ft{flex-wrap:nowrap;height:20px;overflow:hidden}.ft small{overflow:hidden;text-overflow:ellipsis}.ft .tag{font-size:10.5px;padding:1px 7px;flex:none}.tag.ms{background:var(--info)}.num{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;margin:2px 0 6px}.num small{font-size:13px;font-weight:600}
-.gauge{height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink) 11%,transparent);overflow:hidden;margin-bottom:6px}.gauge i{display:block;height:100%;border-radius:5px;background:var(--g,var(--ok))}
 .r2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:13px}.r2 small,.tag{white-space:nowrap}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bad);color:#fff}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stats .card{padding:12px 8px;text-align:center}.stats .num{font-size:17px;white-space:nowrap}.stats .num small{font-size:11px}.stats .card{margin:0}.stats small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
@@ -45,7 +44,7 @@ small{color:var(--mute)}h2{margin:0}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
 .tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}.tile.as{background:#2f6f9f}.tiles.t3{grid-template-columns:repeat(3,1fr);gap:8px}.t3 .tile{padding:20px 2px;font-size:13.5px;font-weight:700;min-width:0}
 .tl{display:grid;grid-template-columns:52px 1fr 1fr auto;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .mark{color:var(--ink);margin:0 auto}
+.login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .mark{margin:0 auto}.login .mark img{border-radius:24%;box-shadow:var(--shadow)}
 .ov{position:fixed;inset:0;background:rgba(7,18,28,.55);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .dlg{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
@@ -86,7 +85,7 @@ T[5]=[0,null,161,195,250,312,367,417,468,523,584,648,713,777,843,915,993,1075,11
 const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',as:'Aspiration',ja:'Jaugeage'}, ROLE={admin:'Directeur',viewer:'Contrôleur',dist:'Distributeur'};
 const K={tank:'Cuves',truck:'Camions citernes',dest:'Types d’avions et moteurs'};
 const IC={de:'<path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/>',ch:'<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>',di:'<path fill="currentColor" stroke="none" d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-1.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-3.5l8 1.5z"/>',ja:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',tank:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 7v10M17 7v10"/>',truck:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-2M2 16h2M9 16h4"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>'};
-const MARK=w=>`<svg viewBox="0 0 100 100" width="${w}" height="${w}" role="img" aria-label="AMRANO" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50,6 A44,44 0 1 1 20,82" stroke="#f2a900" stroke-width="5"/><path d="M24,76 L50,24 L76,76"/><path d="M30,76 V38 L50,60 L70,38 V76" stroke-opacity=".8"/><path d="M34,74 V30 L66,74 V30" stroke-opacity=".45"/><path d="M54,36 H61 Q70,36 70,44 Q70,52 61,52 H54 M59,52 L71,68" stroke="#f2a900" stroke-width="3.2"/></svg>`;
+const MARK=w=>`<img src="icon-192.png" width="${w}" height="${w}" alt="AMRANE" style="display:block;border-radius:22%">`;
 const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#d98200"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fa"/><stop offset=".3" stop-color="#dde3e8"/><stop offset=".65" stop-color="#b4c0c9"/><stop offset="1" stop-color="#8795a0"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6eefb"/><stop offset="1" stop-color="#73aed0"/></linearGradient></defs></svg>';
 IC.as=IC.di;
 const svg=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
@@ -106,10 +105,11 @@ async function rpc(f,a){const r=await fetch(URL_DB+'/rest/v1/rpc/'+f,{method:'PO
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
  if(!r.ok){const e=Error(j?.message||r.status);e.st=r.status;e.refus=[400,401,403,404,409,422].includes(r.status);throw e}return j}
 const save=()=>{put('am_data',D);put('am_queue',Q);put('am_me',me);put('am_code',code);put('am_last',last)};
-let busy=false;
+let busy=false,ver='';
 async function sync(){if(DEMO||!me||busy)return;busy=true;const before=JSON.stringify([D,me,Q.length,note]);
  try{while(Q.length){try{await rpc(Q[0].f,Q[0].a)}catch(e){if(!e.refus)throw e;note='Refusé par le serveur : '+e.message}Q.shift();save()}
-  const r=await rpc('am_pull',{});if(!Q.length)D=r.data;me=r.me;save()}
+  let v=null;try{v=await rpc('am_ver',{})}catch(e){if(e.st!==404)throw e}
+  if(v===null||v!==ver){const r=await rpc('am_pull',{});if(!Q.length){D=r.data;ver=v}me=r.me;save()}}
  catch(e){if([400,401,403].includes(e.st)){note=e.message;me=null;save()}}
  busy=false;
  if(before!==JSON.stringify([D,me,Q.length,note]))soft()}
@@ -120,8 +120,6 @@ const ref=id=>D.refs.find(r=>r.id===id);
 // Camion dont le dernier chargement contenait de l’eau : bloqué jusqu’à un jaugeage du directeur
 const nonconf=id=>{const l=D.ops.filter(o=>o.type==='ch'&&o.dst===id&&o.eau==='pos').pop();return !!l&&!D.ops.some(o=>o.type==='ja'&&o.dst===id&&o.at>l.at)};
 const full=r=>{if(r.kind==='dest')return r.type;const m=r.kind==='tank'&&r.num.match(/^S(\d+)-C(\d+)$/);return m?`Station ${m[1]} Cuve ${m[2]}`:r.type+' '+r.num};
-const name=id=>{const r=ref(id);return r?full(r):id};
-const nm2=id=>{const r=ref(id);return r?(r.kind==='tank'?r.num.replace(/-/g,''):full(r)):id};
 const stock=(id,t)=>D.ops.reduce((s,o)=>(o.id===skip||(t&&new Date(o.at)>=t))?s:o.type==='ja'?(o.dst===id?o.q:s):s+(o.dst===id?o.q:0)-(o.src===id?o.q:0),ref(id)?.init||0);
 const litres=(r,x)=>{const a=r?.cal;if(!a)return x;if(x<0||x>a.length-1)return NaN;const i=Math.floor(x);if(a[i]==null||(x>i&&a[i+1]==null))return NaN;return Math.round(i===a.length-1?a[i]:a[i]+(a[i+1]-a[i])*(x-i))};
 const O=a=>a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
@@ -211,8 +209,8 @@ function levels(t,adm){const raw=k=>D.refs.filter(r=>r.kind===k&&!r.off).reduce(
   +`<div class="sec"><span>Camions citernes</span></div><div class="grid">${tr.map(r=>tile(r,t,adm)).join('')}</div>`}
 function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1);
  const ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b});
- return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+(ops.map(o=>opCard(o,false)).join('')||'<p><small>Aucune opération ce jour.</small></p>')}
-let hsel='';
+ return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+(ops.map(o=>opCard(o,me.role==='admin'&&o.type==='ja')).join('')||'<p><small>Aucune opération ce jour.</small></p>')}
+let hsel='',lastDay=ymd();
 const tot=t=>n(D.refs.filter(r=>!r.off&&r.kind!=='dest').reduce((s,r)=>s+stock(r.id,t),0));
 const nmr=id=>{const r=ref(id);return r?esc(full(r)):esc(id||'—')};
 const plane=o=>`✈️ ${esc(o.dtype||'')} ${esc(o.dnum||'')}`.trim();
@@ -244,13 +242,14 @@ function fields(k,r){const i=(nm,ph,x='')=>`<input name="${nm}" placeholder="${p
  return i('type',k==='tank'?'Station':'Type')+(k==='dest'?'':i('num','Numéro')+i('cap','Capacité (L)','type="number" min="0"')+`<input name="init" type="number" min="0" placeholder="Stock initial (L)" aria-label="Stock initial" value="${esc(r.init)}">`)}
 
 function render(){
+ if(ymd()!==lastDay){if(day===lastDay)day=ymd();lastDay=ymd()}
  armed=null;D.ops.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
- if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(128)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
+ if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(120)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
   :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p></div>`;return}
  const adm=me.role==='admin', dist=me.role==='dist';
  const tabs=me.role==='viewer'?['stock','hi','sit']:['stock','de','ch','di','as','hi','sit','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
- let h=`<div class="top"><span class="mark">${MARK(54)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
+ let h=`<div class="top"><span class="mark">${MARK(48)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
   +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
  if(dist)h+=`<div class="tiles t3"><button class="tile ch" data-open="ch">${svg('ch',28)}Chargement</button><button class="tile di" data-open="di">${svg('di',28)}Distribution</button><button class="tile as" data-open="as">${svg('as',28)}Aspiration</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
@@ -305,7 +304,7 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
  else if('close' in d){modal=null;editId=null}
  else if(d.hs)hsel=hsel===d.hs?'':d.hs;
  else if(d.tab)tab=d.tab;
- else if('out' in d){if(Q.length){note='Des saisies ne sont pas encore envoyées.';return render()}me=null;code='';tab='';if(!DEMO)D={refs:[],ops:[],users:[],sit:[]};save()}
+ else if('out' in d){if(Q.length){note='Des saisies ne sont pas encore envoyées.';return render()}me=null;code='';tab='';if(!DEMO)D={refs:[],ops:[],users:[],sit:[]};ver='';save()}
  else{const key=d.del||d.off||d.udel;if(armed!==key){armed=key;b.textContent='Confirmer ?';return}
   if(d.del){D.ops=D.ops.filter(o=>o.id!==key);return send('am_del',{p_id:key})}
   if(d.off){const r=ref(key);r.off=true;return send('am_ref',{p_ref:r})}

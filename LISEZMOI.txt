@@ -1,4 +1,4 @@
-INSTALLATION D'AMRANO
+INSTALLATION D'AMRANE
 
 A. Base de données (synchronisation)
 1. Créer un projet sur supabase.com.
@@ -29,3 +29,8 @@ Version 3
 - Situation : texte écrit par le directeur (onglet Situation), repris automatiquement le lendemain tant qu'il n'est pas modifié.
 - Aspiration (avion -> camion citerne) : saisie par les distributeurs et le directeur.
 - IMPORTANT : exécuter maj.sql dans Supabase (une fois) avant d'utiliser cette version.
+
+Version 4
+- Nom du programme : AMRANE ; l'icône officielle sert aussi de logo dans l'application.
+- Synchronisation allégée : exécuter maj-ver.sql dans Supabase (une fois). Sans lui, l'application fonctionne mais télécharge toutes les données toutes les 10 secondes.
+- Le directeur peut supprimer un jaugeage erroné depuis l'onglet Historique.
