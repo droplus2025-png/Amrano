@@ -34,3 +34,6 @@ Version 4
 - Nom du programme : AMRANE ; l'icône officielle sert aussi de logo dans l'application.
 - Synchronisation allégée : exécuter maj-ver.sql dans Supabase (une fois). Sans lui, l'application fonctionne mais télécharge toutes les données toutes les 10 secondes.
 - Le directeur peut supprimer un jaugeage erroné depuis l'onglet Historique.
+
+Version 5
+- Camions redessinés d'après les photos : beige (603751, 603195, 603897), blanc avec groupe de pompage (606849), vert foncé tourné vers la droite (606903).
