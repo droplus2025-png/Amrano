@@ -22,3 +22,10 @@ D. Accès
 E. Changer le code du directeur
 - Dans l'application : Réglages > Mon code secret (8 caractères minimum). Si amrane.sql a été exécuté avant cette version, exécuter maj.sql (une fois, il met aussi à jour l'ajout des distributeurs).
 - Le code par défaut (CHANGEZ-CE-CODE) est connu de toute personne ayant reçu ce dossier : le changer immédiatement.
+
+Version 3
+- Contrôleur : 3 onglets seulement (Stocks, Historique, Situation), en lecture seule.
+- Historique : boutons « Stock début » / « Stock fin » (total, détail au clic), puis dépotages, chargements, distributions et aspirations du jour.
+- Situation : texte écrit par le directeur (onglet Situation), repris automatiquement le lendemain tant qu'il n'est pas modifié.
+- Aspiration (avion -> camion citerne) : saisie par les distributeurs et le directeur.
+- IMPORTANT : exécuter maj.sql dans Supabase (une fois) avant d'utiliser cette version.

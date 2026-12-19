@@ -19,8 +19,8 @@ nav{position:sticky;top:0;z-index:3;margin:0 -14px;padding:10px 14px;background:
 nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 button{font:inherit;touch-action:manipulation;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap}
 button:active{transform:scale(.98)}button.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}button.sm{padding:7px 10px;font-size:13px;color:var(--mute)}
-input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 input[type=radio]{width:20px;height:20px;padding:0;accent-color:var(--acc)}
 label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
 small{color:var(--mute)}h2{margin:0}
@@ -40,10 +40,10 @@ small{color:var(--mute)}h2{margin:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label,.pick{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600}
 .seg .n:has(:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.seg .p:has(:checked){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 .pick:has(:checked){border-width:2px;padding:11px}
-.t-de{--c:#5b6bd6}.t-ch{--c:#c97a00}.t-di{--c:#178a4c}.t-ja{--c:#4a6b85}
+.t-as{--c:#2f6f9f}.t-de{--c:#5b6bd6}.t-ch{--c:#c97a00}.t-di{--c:#178a4c}.t-ja{--c:#4a6b85}
 .neg{color:var(--bad)}.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:1px 8px;font-size:12px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}
+.tile{display:grid;gap:10px;justify-items:center;padding:26px 10px;border-radius:18px;font-size:17px;border:0;background:var(--c);color:#fff;box-shadow:var(--shadow)}.tile.ch{background:var(--acc);color:var(--accink)}.tile.di{background:#178a4c}.tile.as{background:#2f6f9f;grid-column:1/-1;padding:18px 10px}
 .tl{display:grid;grid-template-columns:52px 1fr 1fr auto;gap:8px;padding:10px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .login{min-height:78vh;display:grid;align-content:center;gap:16px;text-align:center}.login .mark{color:var(--ink);margin:0 auto}
 .ov{position:fixed;inset:0;background:rgba(7,18,28,.55);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
@@ -51,6 +51,8 @@ small{color:var(--mute)}h2{margin:0}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 .dlg .card{box-shadow:none}.dlg.bad{background:var(--bad);color:#fff;text-align:center;border-radius:20px;margin:auto 12px;width:auto}.dlg.bad button{width:100%}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.rw:first-child{border-top:0}.rw small{display:block}.rw .q{font-variant-numeric:tabular-nums;white-space:nowrap}textarea{resize:vertical;box-sizing:border-box}
+.hb{margin-bottom:12px}.hb button{display:grid;gap:4px;padding:14px 8px;white-space:normal;text-align:center}.hb button b{font-size:20px}.hb button.on{background:var(--navy);border-color:var(--navy);color:#fff}.hb button.on small{color:#cfe0ee}
 #msg{color:var(--bad);font-weight:600;margin:8px 0}#msg:empty{display:none}
 .okt{color:var(--ok);font-weight:600}
 .meta{font-size:12px;color:var(--mute)}
@@ -81,11 +83,12 @@ T[5]=[0,null,161,195,250,312,367,417,468,523,584,648,713,777,843,915,993,1075,11
 9602,9735,9868,10000,10133,10265,10396,10528,10659,10790,10921,11051,11181,11311,11441,11571,11700,11830,11959,12088,12217,12346,12476,12605,12734,12863,12992,13121,13249,13377,
 13504,13631,13758,13884,14008,14133,14256,14378,14499,14619,14738,14857,14974,15091,15207,15322,15436,15549,15662,15774,15886,15997,16107,16216,16323,16430,16534,16637,16738,16837,
 16933,17028,17121,17211,17300,17387,17473,17556,17638,17718,17797,17873,17946,18012,18090,18133];
-const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',ja:'Jaugeage'}, ROLE={admin:'Directeur',viewer:'Contrôleur',dist:'Distributeur'};
+const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',as:'Aspiration',ja:'Jaugeage'}, ROLE={admin:'Directeur',viewer:'Contrôleur',dist:'Distributeur'};
 const K={tank:'Cuves',truck:'Camions citernes',dest:'Types d’avions et moteurs'};
 const IC={de:'<path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/>',ch:'<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>',di:'<path fill="currentColor" stroke="none" d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-1.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-3.5l8 1.5z"/>',ja:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',tank:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 7v10M17 7v10"/>',truck:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-2M2 16h2M9 16h4"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>'};
 const MARK=w=>`<svg viewBox="0 0 100 100" width="${w}" height="${w}" role="img" aria-label="AMRANO" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50,6 A44,44 0 1 1 20,82" stroke="#f2a900" stroke-width="5"/><path d="M24,76 L50,24 L76,76"/><path d="M30,76 V38 L50,60 L70,38 V76" stroke-opacity=".8"/><path d="M34,74 V30 L66,74 V30" stroke-opacity=".45"/><path d="M54,36 H61 Q70,36 70,44 Q70,52 61,52 H54 M59,52 L71,68" stroke="#f2a900" stroke-width="3.2"/></svg>`;
 const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#d98200"/></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fa"/><stop offset=".3" stop-color="#dde3e8"/><stop offset=".65" stop-color="#b4c0c9"/><stop offset="1" stop-color="#8795a0"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6eefb"/><stop offset="1" stop-color="#73aed0"/></linearGradient></defs></svg>';
+IC.as=IC.di;
 const svg=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const mk=(kind,type,num,cap=0,init=0,cal=null)=>({id:kind+num,kind,type,num,cap,init,cal});
 const SEED=[...[1,2,3,4,5].map(n=>mk('tank','Station S1','S1-C'+n,100000,0,T[0])),mk('tank','Station S2','S2-C1',50000,0,T[1]),mk('tank','Station S2','S2-C2',50000,0,T[1]),
@@ -97,7 +100,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=v=>Math.round(v).toLocaleString('fr-FR');
 const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[]}), Q=get('am_queue',[]), last=get('am_last',{}), tab='', note='', modal=null, cur=null, editId=null, skip=null;
+let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[],sit:[]}), Q=get('am_queue',[]), last=get('am_last',{}), tab='', note='', modal=null, cur=null, editId=null, skip=null;
 
 async function rpc(f,a){const r=await fetch(URL_DB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY_DB,Authorization:'Bearer '+KEY_DB,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,...a})});
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
@@ -133,15 +136,17 @@ const when=o=>new Date(o.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digi
 
 function opForm(t,o){const T=O(types('tank').map(s=>[s,slabel(s)]));let h='';
  if(t==='di')h=sel('src',opts('truck'),'Camion citerne')+sel('dtype',O(types('dest').map(s=>[s,s])),'Type d’avion ou engin')+inp('dnum','N° de l’avion ou de l’engin','autocapitalize="characters" maxlength="20"')+nin('q','Quantité (L)','min="1" step="1"');
+ else if(t==='as')h=sel('dst',opts('truck'),'Camion citerne (destination)')+sel('dtype',O(types('dest').map(s=>[s,s])),'Type d’avion ou engin')+inp('dnum','N° de l’avion ou de l’engin','autocapitalize="characters" maxlength="20"')+nin('q','Quantité (L)','min="1" step="1"');
  else if(t==='de')h=inp('bl','N° BL','autocapitalize="characters" maxlength="30"')+`<div class="two">${sel('stn',T,'Station')}${sel('dst','','Cuve')}</div>`+nin('q','Quantité (L)','min="1" step="1"');
  else h=sel('mode',O([['c','Cuve'],['t','Camion citerne']]),'Source')+`<fieldset id="g1" class="form fs"><div class="two">${sel('stn',T,'Station')}${sel('src','','Cuve')}</div></fieldset><fieldset id="g2" class="form fs" disabled hidden>${sel('tsrc',opts('truck'),'Camion citerne (source)')}</fieldset>`+sel('dst',opts('truck'),'Vers le camion citerne')+nin('q','Quantité (L)','min="1" step="1"')
   +`<div class="two">${nin('cond','Cond. (pS/m)','min="0"')}${nin('dens','Densité 15 °C','min="0.7" max="0.9" step="0.0001"')}</div>${nin('temp','Température (°C)','min="-40" max="70" step="0.1"')}<small>Présence d’eau</small><div class="seg"><label class="n"><input type="radio" name="eau" value="neg" required> Négatif ✔️</label><label class="p"><input type="radio" name="eau" value="pos"> Positif 🚫</label></div><p id="nc" class="neg" hidden><b>🚫 Produit non conforme, impropre à la distribution</b></p>`;
- const warn=t==='di'&&!types('dest').length?'<small class="neg">Aucun type d’avion enregistré : à ajouter par le directeur (Réglages).</small>':'';
+ const warn=(t==='di'||t==='as')&&!types('dest').length?'<small class="neg">Aucun type d’avion enregistré : à ajouter par le directeur (Réglages).</small>':'';
  return `<form id="op" class="form">${o?`<label>Date et heure<input type="datetime-local" name="at" value="${lt(o.at)}" required></label>`:''}${h}${warn}<button class="go">${o?'Enregistrer les modifications':'Enregistrer'}</button></form>`}
 function fillOp(f,o){const set=(k,v)=>{if(f[k]!=null&&v!=null&&v!=='')f[k].value=v};
  if(o.type==='de'){set('bl',o.bl);const d=ref(o.dst);if(d){set('stn',d.type);relink(f);set('dst',o.dst)}set('q',o.q)}
  if(o.type==='ch'){const s=ref(o.src);if(s?.kind==='truck'){set('mode','t');setMode(f);set('tsrc',o.src)}else if(s){set('mode','c');setMode(f);set('stn',s.type);relink(f);set('src',o.src)}
   set('dst',o.dst);set('q',o.q);set('cond',o.cond);set('dens',o.dens);set('temp',o.temp);if(o.eau){f.eau.value=o.eau;$('#nc').hidden=o.eau!=='pos'}}
+ if(o.type==='as'){set('dst',o.dst);set('dtype',o.dtype);set('dnum',o.dnum);set('q',o.q)}
  if(o.type==='di'){set('src',o.src);set('dtype',o.dtype);set('dnum',o.dnum);set('q',o.q)}}
 function relink(f){if(f.stn&&f.dst&&tab==='de')f.dst.innerHTML=opts('tank',r=>r.type===f.stn.value);else if(f.stn&&f.src)f.src.innerHTML=opts('tank',r=>r.type===f.stn.value)}
 function setMode(f){const t=f.mode.value==='t',a=f.querySelector('#g1'),b=f.querySelector('#g2');a.disabled=a.hidden=t;b.disabled=b.hidden=!t}
@@ -153,6 +158,7 @@ function wire(){const f=$('#op');if(!f)return;const l=last[tab]||{};
 
 const nodeOf=(o,s)=>{const id=s==='a'?o.src:o.dst;
  if(s==='a'&&o.type==='de')return ['doc',(o.bl||'').replace(/^BL\s*/i,'')||'—','Bon de livraison'];
+ if(s==='a'&&o.type==='as')return ['di',o.dnum||'—',o.dtype];
  if(s==='b'&&o.type==='di'&&o.dtype)return ['di',o.dnum||'—',o.dtype];
  const r=ref(id);if(!r)return ['ch',id||'—',''];
  return r.kind==='tank'?['tank',r.num.replace(/-/g,''),full(r)]:r.kind==='truck'?['truck',r.num,r.type]:['di',r.num||r.type,r.type]};
@@ -206,9 +212,29 @@ function levels(t,adm){const sum=k=>n(D.refs.filter(r=>r.kind===k&&!r.off).reduc
 function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1);
  const ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b});
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+(ops.map(o=>opCard(o,false)).join('')||'<p><small>Aucune opération ce jour.</small></p>')}
+let hsel='';
+const tot=t=>n(D.refs.filter(r=>!r.off&&r.kind!=='dest').reduce((s,r)=>s+stock(r.id,t),0));
+const nmr=id=>{const r=ref(id);return r?esc(full(r)):esc(id||'—')};
+const plane=o=>`✈️ ${esc(o.dtype||'')} ${esc(o.dnum||'')}`.trim();
+function histV(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1),
+ ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b}),
+ hm=o=>new Date(o.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
+ sec=(ti,type,f)=>{const l=ops.filter(o=>o.type===type);return `<div class="sec"><span>${ti}</span><span>${n(l.reduce((s,o)=>s+o.q,0))} L</span></div><div class="card">${l.map(o=>{const [m1,m2]=f(o);return `<div class="rw"><div><b>${m1}</b><small>${hm(o)} · ${m2}</small></div><b class="q">${n(o.q)} L</b></div>`}).join('')||'<small>Aucune opération.</small>'}</div>`};
+ return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div>`
+ +`<div class="two hb"><button data-hs="d" class="${hsel==='d'?'on':''}"><small>Stock début de la journée</small><b>${tot(a)} L</b></button><button data-hs="f" class="${hsel==='f'?'on':''}"><small>Stock fin de la journée</small><b>${tot(b)} L</b></button></div>`
+ +(hsel?levels(hsel==='d'?a:b,false):'')
+ +sec('Dépotages','de',o=>['BL n° '+esc((o.bl||'').replace(/^BL\s*/i,'')||'—'),nmr(o.dst)])
+ +sec('Chargements','ch',o=>[nmr(o.src),'→ '+nmr(o.dst)+(o.eau==='pos'?' 🚫 eau positive':'')])
+ +sec('Distributions','di',o=>[nmr(o.src),plane(o)])
+ +sec('Aspirations','as',o=>[plane(o),'→ '+nmr(o.dst)])}
+const sitFor=d=>[...(D.sit||[])].filter(x=>x.day<=d).sort((p,q)=>p.day<q.day?-1:1).pop()?.txt||'';
+function situ(adm){const t=sitFor(day),ed=adm&&day===ymd();
+ return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div>`
+ +(ed?`<form id="sit" class="card form"><label>Situation du jour (une ligne par information)<textarea name="t" rows="12" maxlength="4000">${esc(t)}</textarea></label><small>Sans modification, ce texte est repris automatiquement le lendemain.</small><button class="go">Enregistrer</button></form>`
+ :`<div class="card">${t.split('\n').filter(l=>l.trim()).map(l=>`<div class="rw">${esc(l)}</div>`).join('')||'<small>Aucune situation enregistrée.</small>'}</div>`)}
 function today(){const d=new Date().toDateString();
  const rows=D.ops.filter(o=>o.by===me.name&&new Date(o.at).toDateString()===d).reverse().map(o=>{const r=ref(o.dst),t=new Date(o.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="tl"><span>${t}</span><span>${o.type==='di'?esc(o.dtype||r?.type):'Chargement'}${o.eau==='pos'?' 🚫':''}</span><span>${esc(o.type==='di'?(o.dnum||r?.num):r?.num)}</span><b>${n(o.q)}</b></div>`}).join('');
+  return `<div class="tl"><span>${t}</span><span>${o.type==='di'?esc(o.dtype||r?.type):o.type==='as'?'Aspiration':'Chargement'}${o.eau==='pos'?' 🚫':''}</span><span>${esc(o.type==='di'||o.type==='as'?(o.dnum||r?.num):r?.num)}</span><b>${n(o.q)}</b></div>`}).join('');
  return `<div class="sec"><span>Aujourd’hui</span></div><div class="card"><div class="tl"><small>Heure</small><small>Type</small><small>N°</small><small>Qté (L)</small></div>${rows||'<p><small>Rien pour le moment.</small></p>'}</div>`}
 function stForm(){const r=ref(cur),tr=r.kind==='truck',st=[['ok','Disponible'],['ko','Indisponible'],...(tr?[['ms','Mission']]:[])];
  return `<div class="ov"><div class="dlg"><div class="hd"><h2>${esc(full(r))}</h2><button class="sm" data-close>Fermer</button></div><div class="card">${shape(r,stock(cur))}</div><p id="msg">${esc(note)}</p>
@@ -222,13 +248,14 @@ function render(){
  if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(128)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
   :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p></div>`;return}
  const adm=me.role==='admin', dist=me.role==='dist';
- const tabs=['stock','de','ch','di','hi','set'];
+ const tabs=me.role==='viewer'?['stock','hi','sit']:['stock','de','ch','di','as','hi','sit','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
  let h=`<div class="top"><span class="mark">${MARK(54)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
-  +(dist?'':`<nav>${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
- if(dist)h+=`<div class="tiles"><button class="tile ch" data-open="ch">${svg('ch',34)}Chargement</button><button class="tile di" data-open="di">${svg('di',34)}Distribution</button></div>`+today();
+  +(dist?'':`<nav>${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
+ if(dist)h+=`<div class="tiles"><button class="tile ch" data-open="ch">${svg('ch',34)}Chargement</button><button class="tile di" data-open="di">${svg('di',34)}Distribution</button><button class="tile as" data-open="as">${svg('as',34)}Aspiration</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
- else if(tab==='hi')h+=hist();
+ else if(tab==='hi')h+=me.role==='viewer'?histV():hist();
+ else if(tab==='sit')h+=situ(adm);
  else if(TT[tab]){
   if(adm&&modal!=='ed')h+=`<div class="card">${opForm(tab)}</div>`;
   h+=D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40).map(o=>opCard(o,adm)).join('')||'<p><small>Aucune opération enregistrée.</small></p>'}
@@ -247,12 +274,12 @@ app.oninput=e=>{if(e.target.name==='h'){const f=e.target.form,x=e.target.value,q
 app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));note='';
  const mid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),fail=m=>{note=m;mm(m)};
  if(f.id==='login'){code=v.c;me=null;return rpc('am_pull',{}).then(r=>{me=r.me;D=r.data;Q=[];save();render()}).catch(x=>{note=x.message;render()})}
- if(f.id==='op'){const ed=modal==='ed'?D.ops.find(x=>x.id===editId):null,q=+v.q,src=tab==='ch'&&v.mode==='t'?v.tsrc:v.src;skip=ed?.id;
-  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&tab!=='de'&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du directeur.':tab!=='de'&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
+ if(f.id==='op'){const ed=modal==='ed'?D.ops.find(x=>x.id===editId):null,q=+v.q,src=tab==='as'?'':tab==='ch'&&v.mode==='t'?v.tsrc:v.src;skip=ed?.id;
+  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&(tab==='ch'||tab==='di')&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du directeur.':(tab==='ch'||tab==='di')&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
   skip=null;if(err)return fail(err);
   const op={id:ed?ed.id:mid(),type:tab,at:ed?new Date(v.at).toISOString():new Date().toISOString(),src:tab==='de'?'':src,dst:tab==='di'?'':v.dst,q,by:ed?ed.by:me.name};
   if(tab==='de')op.bl=v.bl.trim().toUpperCase();
-  if(tab==='di'){op.dtype=v.dtype;op.dnum=v.dnum.trim().toUpperCase()}
+  if(tab==='di'||tab==='as'){op.dtype=v.dtype;op.dnum=v.dnum.trim().toUpperCase()}
   if(tab==='ch')Object.assign(op,{cond:+v.cond,dens:+v.dens,temp:+v.temp,eau:v.eau});
   if(ed){D.ops=D.ops.map(x=>x.id===ed.id?op:x);modal=null;editId=null;return send('am_edit',{p_op:op})}
   last[tab]={};for(const k of ['mode','stn','dtype','src','tsrc','dst'])if(f[k]?.tagName==='SELECT')last[tab][k]=v[k];
@@ -261,6 +288,7 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
   if(v.q!==''){const q=+v.q;if(v.h&&isNaN(litres(r,+v.h)))return fail('Hauteur hors barème.');if(!r.cal&&q>r.cap)return fail('Valeur supérieure à la capacité.');
    op={id:mid(),type:'ja',at:new Date().toISOString(),src:'',dst:cur,q,cm:v.h?+v.h:null,ecart:q-stock(cur),by:me.name};D.ops.push(op)}
   r.st=v.s;modal=null;if(op)send('am_push',{p_op:op});return send('am_ref',{p_ref:r})}
+ if(f.id==='sit'){const t=v.t.replace(/\r/g,'').trimEnd(),L=D.sit||(D.sit=[]),x=L.find(z=>z.day===day);x?x.txt=t:L.push({day,txt:t});return send('am_sit',{p_day:day,p_txt:t})}
  if(f.id==='pw'){const pm=(m,ok)=>{const e=$('#pwm');e.textContent=m;e.className=ok?'okt':'neg'};
   if(v.a!==v.b)return pm('Les deux codes sont différents.');if(v.a===code)return pm('Choisissez un code différent de l’actuel.');
   return rpc('am_setcode',{p_new:v.a}).then(()=>{code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(x.message))}
@@ -275,8 +303,9 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
  else if(d.edit){editId=d.edit;modal='ed';note=''}
  else if(d.open){modal=d.open;tab=d.open}
  else if('close' in d){modal=null;editId=null}
+ else if(d.hs)hsel=hsel===d.hs?'':d.hs;
  else if(d.tab)tab=d.tab;
- else if('out' in d){if(Q.length){note='Des saisies ne sont pas encore envoyées.';return render()}me=null;code='';tab='';if(!DEMO)D={refs:[],ops:[],users:[]};save()}
+ else if('out' in d){if(Q.length){note='Des saisies ne sont pas encore envoyées.';return render()}me=null;code='';tab='';if(!DEMO)D={refs:[],ops:[],users:[],sit:[]};save()}
  else{const key=d.del||d.off||d.udel;if(armed!==key){armed=key;b.textContent='Confirmer ?';return}
   if(d.del){D.ops=D.ops.filter(o=>o.id!==key);return send('am_del',{p_id:key})}
   if(d.off){const r=ref(key);r.off=true;return send('am_ref',{p_ref:r})}

@@ -2,6 +2,8 @@
 create table am_user(name text primary key, role text not null check(role in('admin','viewer','dist')), h bytea unique not null);
 create table am_ref(id text primary key, d jsonb not null, n serial);
 create table am_op(id text primary key, d jsonb not null, deleted boolean not null default false, n serial);
+create table am_sit(day date primary key, txt text not null default '');
+alter table am_sit enable row level security;
 alter table am_user enable row level security;
 alter table am_ref enable row level security;
 alter table am_op enable row level security;
@@ -19,17 +21,18 @@ declare u am_user; begin
  return jsonb_build_object('me', jsonb_build_object('name',u.name,'role',u.role), 'data', jsonb_build_object(
   'refs', coalesce((select jsonb_agg(d order by n) from am_ref),'[]'),
   'ops', coalesce((select jsonb_agg(d order by n) from am_op where not deleted),'[]'),
+  'sit', coalesce((select jsonb_agg(jsonb_build_object('day',day,'txt',txt) order by day) from am_sit),'[]'),
   'users', case when u.role='admin' then coalesce((select jsonb_agg(jsonb_build_object('name',name,'role',role)) from am_user where role='dist'),'[]') else '[]'::jsonb end)); end $$;
 
 create function am_push(p_code text, p_op jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare u am_user := am_who(p_code, '{admin,dist}'); begin
- if coalesce(p_op->>'type','') not in ('de','ch','di','ja') or coalesce((p_op->>'q')::numeric,-1)<0 or (p_op->>'type'<>'ja' and (p_op->>'q')::numeric=0) then raise exception 'Saisie invalide'; end if;
+ if coalesce(p_op->>'type','') not in ('de','ch','di','as','ja') or coalesce((p_op->>'q')::numeric,-1)<0 or (p_op->>'type'<>'ja' and (p_op->>'q')::numeric=0) then raise exception 'Saisie invalide'; end if;
  if u.role='dist' and p_op->>'type' in ('de','ja') then raise exception 'Réservé au directeur'; end if;
  insert into am_op(id,d) values(p_op->>'id', p_op||jsonb_build_object('by',u.name)) on conflict do nothing; end $$;
 
 create function am_edit(p_code text, p_op jsonb) returns void language plpgsql security definer set search_path=public as $$
 begin perform am_who(p_code,'{admin}');
- if coalesce(p_op->>'type','') not in ('de','ch','di') or coalesce((p_op->>'q')::numeric,0)<=0 then raise exception 'Saisie invalide'; end if;
+ if coalesce(p_op->>'type','') not in ('de','ch','di','as') or coalesce((p_op->>'q')::numeric,0)<=0 then raise exception 'Saisie invalide'; end if;
  update am_op set d=p_op where id=p_op->>'id'; end $$;
 
 create function am_setcode(p_code text, p_new text) returns void language plpgsql security definer set search_path=public as $$
@@ -58,6 +61,11 @@ end $$;
 
 create function am_unuser(p_code text, p_name text) returns void language plpgsql security definer set search_path=public as $$
 begin perform am_who(p_code,'{admin}'); delete from am_user where name=p_name and role<>'admin'; end $$;
+
+create function am_sit_set(p_code text, p_day date, p_txt text) returns void language plpgsql security definer set search_path=public as $$
+begin perform am_who(p_code,'{admin}');
+ if p_day is null or length(coalesce(p_txt,''))>4000 then raise exception 'Saisie invalide'; end if;
+ insert into am_sit(day,txt) values(p_day,coalesce(p_txt,'')) on conflict (day) do update set txt=excluded.txt; end $$;
 
 revoke execute on function am_who(text,text[]) from public, anon, authenticated;
 
