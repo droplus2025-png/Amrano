@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AMRANE</title>
-<meta name="theme-color" content="#0f2a40"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AMRANO">
+<meta name="theme-color" content="#0f2a40"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AMRANE">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
 --bg:#f2f5f8;--card:#fff;--ink:#0f2233;--mute:#63788a;--line:#e0e7ee;--navy:#0f2a40;--navy2:#16405f;--acc:#f2a900;--accink:#2b1d00;--ok:#1b9455;--bad:#d9453a;--info:#2c6fe0;
@@ -68,6 +68,11 @@ small{color:var(--mute)}h2{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 12px}.chips span{font-size:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:8px;padding:4px 8px;color:var(--mute)}.chips b{color:var(--ink)}
 .chips .ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}.chips .bad{background:color-mix(in srgb,var(--bad) 16%,var(--card))}
 .opc .meta{padding:8px 14px;border-top:1px solid var(--line)}.av{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:11px;margin-right:4px}
+.ops{padding:0;overflow:hidden}.op{border-top:1px solid var(--line)}.op:first-child{border-top:0}
+.op summary{display:flex;align-items:center;gap:7px;padding:13px 10px;cursor:pointer;list-style:none;white-space:nowrap;border-left:4px solid var(--c)}.op summary::-webkit-details-marker{display:none}
+.op summary time{font-size:12px;color:var(--mute);flex:none}.op summary b{font-size:13.5px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}.op summary small{font-size:11.5px;max-width:62px;overflow:hidden;text-overflow:ellipsis;flex:none}.op summary .q{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+.op summary::after{content:"›";color:var(--mute);font-size:18px;line-height:1;flex:none}.op[open] summary::after{transform:rotate(90deg)}.op[open] summary{background:color-mix(in srgb,var(--c) 9%,var(--card))}.op.nc summary{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.det{padding:4px 14px 12px;font-size:13.5px}.det .rw{padding:6px 0}.det .rw span{color:var(--mute)}.det .rw b{text-align:right}.det .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.mes .chips{padding:6px 0 0}
 .shp{display:block;width:100%;height:auto;margin:6px 0 4px}
 </style></head><body><main id="app"></main>
 <script>
@@ -133,7 +138,7 @@ const lt=d=>{const x=new Date(d);return ymd(x)+'T'+String(x.getHours()).padStart
 const when=o=>new Date(o.at).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 function opForm(t,o){const T=O(types('tank').map(s=>[s,slabel(s)]));let h='';
- if(t==='di')h=sel('src',opts('truck'),'Camion citerne')+sel('dtype',O(types('dest').map(s=>[s,s])),'Type d’avion ou engin')+inp('dnum','N° de l’avion ou de l’engin','autocapitalize="characters" maxlength="20"')+nin('q','Quantité (L)','min="1" step="1"');
+ if(t==='di')h=sel('src',opts('truck'),'Camion citerne')+'<div id="mes"></div>'+sel('dtype',O(types('dest').map(s=>[s,s])),'Type d’avion ou engin')+inp('dnum','N° de l’avion ou de l’engin','autocapitalize="characters" maxlength="20"')+nin('q','Quantité (L)','min="1" step="1"');
  else if(t==='as')h=sel('dst',opts('truck'),'Camion citerne (destination)')+sel('dtype',O(types('dest').map(s=>[s,s])),'Type d’avion ou engin')+inp('dnum','N° de l’avion ou de l’engin','autocapitalize="characters" maxlength="20"')+nin('q','Quantité (L)','min="1" step="1"');
  else if(t==='de')h=inp('bl','N° BL','autocapitalize="characters" maxlength="30"')+`<div class="two">${sel('stn',T,'Station')}${sel('dst','','Cuve')}</div>`+nin('q','Quantité (L)','min="1" step="1"');
  else h=sel('mode',O([['c','Cuve'],['t','Camion citerne']]),'Source')+`<fieldset id="g1" class="form fs"><div class="two">${sel('stn',T,'Station')}${sel('src','','Cuve')}</div></fieldset><fieldset id="g2" class="form fs" disabled hidden>${sel('tsrc',opts('truck'),'Camion citerne (source)')}</fieldset>`+sel('dst',opts('truck'),'Vers le camion citerne')+nin('q','Quantité (L)','min="1" step="1"')
@@ -148,25 +153,33 @@ function fillOp(f,o){const set=(k,v)=>{if(f[k]!=null&&v!=null&&v!=='')f[k].value
  if(o.type==='di'){set('src',o.src);set('dtype',o.dtype);set('dnum',o.dnum);set('q',o.q)}}
 function relink(f){if(f.stn&&f.dst&&tab==='de')f.dst.innerHTML=opts('tank',r=>r.type===f.stn.value);else if(f.stn&&f.src)f.src.innerHTML=opts('tank',r=>r.type===f.stn.value)}
 function setMode(f){const t=f.mode.value==='t',a=f.querySelector('#g1'),b=f.querySelector('#g2');a.disabled=a.hidden=t;b.disabled=b.hidden=!t}
+function showMes(f){const b=f.querySelector('#mes');if(!b)return;const at=f.at?new Date(f.at.value||Date.now()).toISOString():'';b.innerHTML=mesBox(mesure(f.src.value,at),'Mesures reprises du chargement du')}
 function wire(){const f=$('#op');if(!f)return;const l=last[tab]||{};
- if(modal==='ed'){if(f.stn)relink(f);if(f.mode)setMode(f);return fillOp(f,D.ops.find(x=>x.id===editId))}
+ if(modal==='ed'){if(f.stn)relink(f);if(f.mode)setMode(f);fillOp(f,D.ops.find(x=>x.id===editId));return showMes(f)}
  if(f.stn){if(l.stn)f.stn.value=l.stn;relink(f)}
  if(f.mode){f.mode.value=l.mode||'c';setMode(f)}
- for(const k in l)if(k!=='stn'&&f[k]?.tagName==='SELECT'&&[...f[k].options].some(o=>o.value===l[k]))f[k].value=l[k]}
+ for(const k in l)if(k!=='stn'&&f[k]?.tagName==='SELECT'&&[...f[k].options].some(o=>o.value===l[k]))f[k].value=l[k];
+ showMes(f)}
 
-const nodeOf=(o,s)=>{const id=s==='a'?o.src:o.dst;
- if(s==='a'&&o.type==='de')return ['doc',(o.bl||'').replace(/^BL\s*/i,'')||'—','Bon de livraison'];
- if(s==='a'&&o.type==='as')return ['di',o.dnum||'—',o.dtype];
- if(s==='b'&&o.type==='di'&&o.dtype)return ['di',o.dnum||'—',o.dtype];
- const r=ref(id);if(!r)return ['ch',id||'—',''];
- return r.kind==='tank'?['tank',r.num.replace(/-/g,''),full(r)]:r.kind==='truck'?['truck',r.num,r.type]:['di',r.num||r.type,r.type]};
-const nd=x=>`<div class="nd"><div class="ni">${svg(x[0],22)}</div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`;
-function opCard(o,adm){const pos=o.eau==='pos',ja=o.type==='ja';
- const a=ja?['ja',o.cm!=null?o.cm+' cm':'Mesure','Jaugeage']:nodeOf(o,'a'),b=nodeOf(o,'b');
- const chips=ja?`<div class="chips"><span>Écart <b>${o.ecart>0?'+':''}${n(o.ecart)} L</b></span></div>`:o.eau?`<div class="chips"><span>Cond <b>${esc(o.cond)}</b></span><span>Densité <b>${esc(o.dens)}</b></span><span>Temp <b>${esc(o.temp)} °C</b></span><span class="${pos?'bad':'ok'}">Eau <b>${pos?'positif 🚫':'négatif ✔️'}</b></span></div>`:'';
- return `<div class="card opc t-${o.type}${pos?' nc':''}"><div class="ophd"><span class="ic">${svg(o.type,16)}</span><b>${TT[o.type]}</b>${pos?'<span class="tag">Non conforme</span>':''}<span class="when">${when(o)}</span></div>
- <div class="flow">${nd(a)}<div class="arw"><span>${n(o.q)} L</span></div>${nd(b)}</div>${chips}
- <div class="meta r2"><span><i class="av">${esc((o.by||'?')[0].toUpperCase())}</i>${esc(o.by)}</span>${adm?`<span>${ja?'':`<button class="sm" data-edit="${esc(o.id)}">Modifier</button> `}<button class="sm" data-del="${esc(o.id)}">Supprimer</button></span>`:''}</div></div>`}
+const plane=o=>[o.dtype,o.dnum?'N°'+o.dnum:''].filter(Boolean).join(' ')||'—';
+const full_=id=>{const r=ref(id);return r?full(r):id||'—'};
+const short=id=>{const r=ref(id);return !r?id||'—':r.kind==='truck'?r.num:r.kind==='tank'?r.num.replace(/-/g,''):full(r)};
+// Mesures d'un camion : celles de son dernier chargement (à la date de l'opération)
+const mesure=(id,at)=>D.ops.filter(o=>o.type==='ch'&&o.dst===id&&o.eau&&(!at||o.at<=at)).pop();
+const chips=m=>`<div class="chips"><span>Cond <b>${esc(m.cond)}</b></span><span>Densité <b>${esc(m.dens)}</b></span><span>Temp <b>${esc(m.temp)} °C</b></span><span class="${m.eau==='pos'?'bad':'ok'}">Eau <b>${m.eau==='pos'?'positif 🚫':'négatif ✔️'}</b></span></div>`;
+const mesBox=(m,t)=>m?`<div class="mes"><small>${t} ${when(m)}</small>${chips(m)}</div>`:'<small>Aucune mesure de chargement pour ce camion.</small>';
+const opened=new Set();
+const bl=o=>'BL n° '+((o.bl||'').replace(/^BL\s*/i,'')||'—');
+function opRow(o,adm,withDate){const t=o.type,pos=o.eau==='pos',ja=t==='ja',d=new Date(o.at);
+ const line=ja?`Jaugeage ${short(o.dst)}`:t==='de'?`${bl(o)} → ${short(o.dst)}`:t==='di'?`${short(o.src)} → ${plane(o)}`:t==='as'?`${plane(o)} → ${short(o.dst)}`:`${short(o.src)} → ${short(o.dst)}`;
+ const rows=[['Opération',TT[t]],['Date et heure',when(o)],
+  !ja&&['De',t==='de'?bl(o):t==='as'?plane(o):full_(o.src)],[ja?'Réservoir':'Vers',t==='di'?plane(o):full_(o.dst)],
+  [ja?'Quantité mesurée':'Quantité',n(o.q)+' L'],ja&&o.cm!=null&&['Hauteur',o.cm+' cm'],ja&&['Écart',(o.ecart>0?'+':'')+n(o.ecart)+' L'],['Effectué par',o.by||'—']]
+  .filter(Boolean).map(([k,v])=>`<div class="rw"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
+ const mes=t==='ch'&&o.eau?chips(o):t==='di'?mesBox(mesure(o.src,o.at),'Mesures du chargement du'):'';
+ const time=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),date=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
+ return `<details class="op t-${t}${pos?' nc':''}" data-op="${esc(o.id)}"${opened.has(o.id)?' open':''}><summary><time>${withDate&&ymd(d)!==ymd()?date:time}</time><b>${pos?'🚫 ':''}${esc(line)}</b>${me.role==='dist'?'':`<small>${esc(o.by)}</small>`}<span class="q">${n(o.q)} L</span></summary><div class="det">${rows}${mes?`<div class="mes">${mes}</div>`:''}${adm?`<div class="acts">${ja?'':`<button class="sm" data-edit="${esc(o.id)}">Modifier</button>`}<button class="sm" data-del="${esc(o.id)}">Supprimer</button></div>`:''}</div></details>`}
+const opList=(l,adm,withDate)=>l.length?`<div class="card ops">${l.map(o=>opRow(o,adm,withDate)).join('')}</div>`:'';
 // Niveau réel d’un liquide dans un cylindre horizontal : fraction du volume -> fraction de la hauteur
 const lvl=p=>{if(!(p>0))return 0;if(p>=1)return 1;let a=0,b=1;for(let i=0;i<22;i++){const t=(a+b)/2,h=2*t,A=Math.acos(1-h)-(1-h)*Math.sqrt(Math.max(0,2*h-h*h));A/Math.PI<p?a=t:b=t}return(a+b)/2};
 const caps=(x0,y0,x1,y1,e)=>{const r=(y1-y0)/2;return `M${x0+e} ${y0}H${x1-e}A${e} ${r} 0 0 1 ${x1-e} ${y1}H${x0+e}A${e} ${r} 0 0 1 ${x0+e} ${y0}Z`};
@@ -218,31 +231,25 @@ function levels(t,adm){const raw=k=>D.refs.filter(r=>r.kind===k&&!r.off).reduce(
   +`<div class="sec"><span>Camions citernes</span></div><div class="grid">${tr.map(r=>tile(r,t,adm)).join('')}</div>`}
 function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1);
  const ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b});
- return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+(ops.map(o=>opCard(o,me.role==='admin'&&o.type==='ja')).join('')||'<p><small>Aucune opération ce jour.</small></p>')}
+ return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+(ops.length?`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+opList(ops,me.role==='admin'):'<p><small>Aucune opération ce jour.</small></p>')}
 let hsel='',lastDay=ymd();
 const tot=t=>n(D.refs.filter(r=>!r.off&&r.kind!=='dest').reduce((s,r)=>s+stock(r.id,t),0));
-const nmr=id=>{const r=ref(id);return r?esc(full(r)):esc(id||'—')};
-const plane=o=>`✈️ ${esc(o.dtype||'')} ${esc(o.dnum||'')}`.trim();
 function histV(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1),
  ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b}),
- hm=o=>new Date(o.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),
- sec=(ti,type,f)=>{const l=ops.filter(o=>o.type===type);return `<div class="sec"><span>${ti}</span><span>${n(l.reduce((s,o)=>s+o.q,0))} L</span></div><div class="card">${l.map(o=>{const [m1,m2]=f(o);return `<div class="rw"><div><b>${m1}</b><small>${hm(o)} · ${m2}</small></div><b class="q">${n(o.q)} L</b></div>`}).join('')||'<small>Aucune opération.</small>'}</div>`};
+ sec=(ti,type)=>{const l=ops.filter(o=>o.type===type);return l.length?`<div class="sec"><span>${ti}</span><span>${n(l.reduce((s,o)=>s+o.q,0))} L</span></div>`+opList(l,false):''},
+ secs=sec('Dépotages','de')+sec('Chargements','ch')+sec('Distributions','di')+sec('Aspirations','as');
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div>`
  +`<div class="two hb"><button data-hs="d" class="${hsel==='d'?'on':''}"><small>Stock début de la journée</small><b>${tot(a)} L</b></button><button data-hs="f" class="${hsel==='f'?'on':''}"><small>Stock fin de la journée</small><b>${tot(b)} L</b></button></div>`
  +(hsel?levels(hsel==='d'?a:b,false):'')
- +sec('Dépotages','de',o=>['BL n° '+esc((o.bl||'').replace(/^BL\s*/i,'')||'—'),nmr(o.dst)])
- +sec('Chargements','ch',o=>[nmr(o.src),'→ '+nmr(o.dst)+(o.eau==='pos'?' 🚫 eau positive':'')])
- +sec('Distributions','di',o=>[nmr(o.src),plane(o)])
- +sec('Aspirations','as',o=>[plane(o),'→ '+nmr(o.dst)])}
+ +(secs||'<p><small>Aucune opération ce jour.</small></p>')}
 const sitFor=d=>[...(D.sit||[])].filter(x=>x.day<=d).sort((p,q)=>p.day<q.day?-1:1).pop()?.txt||'';
 function situ(adm){const t=sitFor(day),ed=adm&&day===ymd();
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div>`
  +(ed?`<form id="sit" class="card form"><label>Situation du jour (une ligne par information)<textarea name="t" rows="12" maxlength="4000">${esc(t)}</textarea></label><small>Sans modification, ce texte est repris automatiquement le lendemain.</small><button class="go">Enregistrer</button></form>`
  :`<div class="card">${t.split('\n').filter(l=>l.trim()).map(l=>`<div class="rw">${esc(l)}</div>`).join('')||'<small>Aucune situation enregistrée.</small>'}</div>`)}
 function today(){const d=new Date().toDateString();
- const rows=D.ops.filter(o=>o.by===me.name&&new Date(o.at).toDateString()===d).reverse().map(o=>{const r=ref(o.dst),t=new Date(o.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  return `<div class="tl"><span>${t}</span><span>${o.type==='di'?esc(o.dtype||r?.type):o.type==='as'?'Aspiration':'Chargement'}${o.eau==='pos'?' 🚫':''}</span><span>${esc(o.type==='di'||o.type==='as'?(o.dnum||r?.num):r?.num)}</span><b>${n(o.q)}</b></div>`}).join('');
- return `<div class="sec"><span>Aujourd’hui</span></div><div class="card"><div class="tl"><small>Heure</small><small>Type</small><small>N°</small><small>Qté (L)</small></div>${rows||'<p><small>Rien pour le moment.</small></p>'}</div>`}
+ const l=D.ops.filter(o=>o.by===me.name&&new Date(o.at).toDateString()===d).reverse();
+ return l.length?`<div class="sec"><span>Aujourd’hui</span><span>${l.length}</span></div>`+opList(l,false):''}
 function stForm(){const r=ref(cur),tr=r.kind==='truck',st=[['ok','Disponible'],['ko','Indisponible'],...(tr?[['ms','Mission']]:[])];
  return `<div class="ov"><div class="dlg"><div class="hd"><h2>${esc(full(r))}</h2><button class="sm" data-close>Fermer</button></div><div class="card">${shape(r,stock(cur))}</div><p id="msg">${esc(note)}</p>
  <form id="st" class="form">${r.cal?`<input name="h" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Hauteur (cm), 0 à ${r.cal.length-1}" aria-label="Hauteur">`:''}<input name="q" type="number" min="0" step="1" inputmode="numeric" placeholder="Qté (L)" aria-label="Quantité">
@@ -266,7 +273,7 @@ function render(){
  else if(tab==='sit')h+=situ(adm);
  else if(TT[tab]){
   if(adm&&modal!=='ed')h+=`<div class="card">${opForm(tab)}</div>`;
-  h+=D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40).map(o=>opCard(o,adm)).join('')||'<p><small>Aucune opération enregistrée.</small></p>'}
+  h+=opList(D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40),adm,true)}
  else{h+=Object.entries(K).map(([k,t])=>`<div class="sec"><span>${t}</span></div>`+D.refs.filter(r=>r.kind===k&&!r.off).map(r=>adm?`<form class="card form" data-ref="${esc(r.id)}"><div class="two">${fields(k,r)}</div><div class="two"><button>Modifier</button><button type="button" data-off="${esc(r.id)}">Retirer</button></div></form>`:`<div class="card">${esc(full(r))}${r.cap?' · '+n(r.cap)+' L':''}</div>`).join('')+(adm?`<form class="card form" data-new="${k}"><div class="two">${fields(k,{})}</div><button class="go">Ajouter</button></form>`:'')).join('');
   if(adm)h+=`<div class="sec"><span>Mon code secret</span></div>`+(DEMO?'<small>Disponible après connexion à la base de données.</small>':`<form id="pw" class="card form"><input name="a" type="password" minlength="8" autocomplete="new-password" placeholder="Nouveau code (8 caractères minimum)" aria-label="Nouveau code" required><input name="b" type="password" minlength="8" autocomplete="new-password" placeholder="Répéter le nouveau code" aria-label="Répéter le code" required><p id="pwm" class="neg"></p><button class="go">Changer mon code</button></form>`);
   if(adm)h+=`<div class="sec"><span>Distributeurs</span></div>`+(D.users||[]).map(u=>`<div class="card r2"><b>${esc(u.name)}</b><button class="sm" data-udel="${esc(u.name)}">Révoquer</button></div>`).join('')+(DEMO?'<small>Les codes personnels s’activent après connexion à la base de données.</small>':`<form id="user" class="card form"><input name="name" placeholder="Nom du distributeur" aria-label="Nom" required><input name="code" placeholder="Code secret personnel (4 caractères minimum)" aria-label="Code" minlength="4" required><button class="go">Ajouter</button></form>`)}
@@ -276,7 +283,7 @@ function render(){
  else if(modal)h+=`<div class="ov"><div class="dlg"><div class="hd"><h2>${TT[modal]}</h2><button class="sm" data-close>Fermer</button></div><p id="msg">${esc(note)}</p>${opForm(modal)}</div></div>`;
  app.innerHTML=DEFS+h;wire()}
 
-app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
+app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(f?.id==='op'&&(nm==='src'||nm==='at'))showMes(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
 const mm=t=>($('.ov #msg')||$('#msg')).textContent=t;
 app.oninput=e=>{if(e.target.name==='h'){const f=e.target.form,x=e.target.value,q=litres(ref(cur),+x);f.q.value=x===''||isNaN(q)?'':q;mm(x!==''&&isNaN(q)?'Hauteur hors barème.':'')}};
 app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));note='';
@@ -319,6 +326,7 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
   if(d.off){const r=ref(key);r.off=true;return send('am_ref',{p_ref:r})}
   D.users=D.users.filter(u=>u.name!==key);return send('am_unuser',{p_name:key})}
  render()};
+app.addEventListener('toggle',e=>{const id=e.target.dataset?.op;if(id)e.target.open?opened.add(id):opened.delete(id)},true);
 addEventListener('storage',()=>{D=get('am_data',D);render()});
 addEventListener('online',sync);addEventListener('offline',soft);setInterval(sync,10000);render();sync();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

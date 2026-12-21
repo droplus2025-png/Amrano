@@ -37,3 +37,10 @@ Version 4
 
 Version 5
 - Camions redessinés d'après les photos : beige (603751, 603195, 603897), blanc avec groupe de pompage (606849), vert foncé tourné vers la droite (606903).
+
+Version 6
+- Chaque opération tient sur une ligne (avec le nom de l'auteur) ; toucher la ligne pour voir les détails.
+- Les rubriques sans opération ne s'affichent plus.
+- Avion / engin écrit sous la forme « F5 N°942 ».
+- La distribution reprend les mesures (conductivité, densité, température, eau) du dernier chargement du camion.
+- Aucun fichier SQL à exécuter.
