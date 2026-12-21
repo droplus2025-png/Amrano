@@ -2,7 +2,7 @@ INSTALLATION D'AMRANE
 
 A. Base de données (synchronisation)
 1. Créer un projet sur supabase.com.
-2. Dans amrane.sql, remplacer CHANGEZ-CE-CODE par un long code secret (code du directeur), puis exécuter le fichier dans SQL Editor.
+2. Dans amrane.sql, remplacer CHANGEZ-CE-CODE par un long code secret (code du gérant), puis exécuter le fichier dans SQL Editor.
 3. Dans index.html, renseigner URL_DB (Project URL) et KEY_DB (clé anon / publishable, jamais la clé secrète).
 
 B. Mise en ligne (GitHub Pages par exemple)
@@ -14,26 +14,26 @@ C. Installation sur les téléphones
    L'application s'ouvre ensuite comme une application normale, même sans réseau ; les saisies faites hors connexion sont envoyées dès le retour du réseau.
 
 D. Accès
-- Directeur : code secret. Distributeurs : un code personnel chacun (Réglages > Distributeurs, 4 caractères minimum). Contrôleurs : « Consulter sans code », lecture seule.
+- Gérant : code secret. Distributeurs : un code personnel chacun (Réglages > Distributeurs, 4 caractères minimum). Contrôleurs : « Consulter sans code », lecture seule.
 - Attention : la consultation sans code est ouverte à toute personne ayant le lien du site.
 - Après une mise à jour des fichiers, fermer et rouvrir l'application (une à deux fois) pour recevoir la nouvelle version.
-- Un camion dont le dernier chargement contient de l'eau (positif) est bloqué (chargement et distribution) jusqu'à un jaugeage du directeur.
+- Un camion dont le dernier chargement contient de l'eau (positif) est bloqué (chargement et distribution) jusqu'à un jaugeage du gérant.
 
-E. Changer le code du directeur
+E. Changer le code du gérant
 - Dans l'application : Réglages > Mon code secret (8 caractères minimum). Si amrane.sql a été exécuté avant cette version, exécuter maj.sql (une fois, il met aussi à jour l'ajout des distributeurs).
 - Le code par défaut (CHANGEZ-CE-CODE) est connu de toute personne ayant reçu ce dossier : le changer immédiatement.
 
 Version 3
 - Contrôleur : 3 onglets seulement (Stocks, Historique, Situation), en lecture seule.
 - Historique : boutons « Stock début » / « Stock fin » (total, détail au clic), puis dépotages, chargements, distributions et aspirations du jour.
-- Situation : texte écrit par le directeur (onglet Situation), repris automatiquement le lendemain tant qu'il n'est pas modifié.
-- Aspiration (avion -> camion citerne) : saisie par les distributeurs et le directeur.
+- Situation : texte écrit par le gérant (onglet Situation), repris automatiquement le lendemain tant qu'il n'est pas modifié.
+- Aspiration (avion -> camion citerne) : saisie par les distributeurs et le gérant.
 - IMPORTANT : exécuter maj.sql dans Supabase (une fois) avant d'utiliser cette version.
 
 Version 4
 - Nom du programme : AMRANE ; l'icône officielle sert aussi de logo dans l'application.
 - Synchronisation allégée : exécuter maj-ver.sql dans Supabase (une fois). Sans lui, l'application fonctionne mais télécharge toutes les données toutes les 10 secondes.
-- Le directeur peut supprimer un jaugeage erroné depuis l'onglet Historique.
+- Le gérant peut supprimer un jaugeage erroné depuis l'onglet Historique.
 
 Version 5
 - Camions redessinés d'après les photos : beige (603751, 603195, 603897), blanc avec groupe de pompage (606849), vert foncé tourné vers la droite (606903).
@@ -43,4 +43,9 @@ Version 6
 - Les rubriques sans opération ne s'affichent plus.
 - Avion / engin écrit sous la forme « F5 N°942 ».
 - La distribution reprend les mesures (conductivité, densité, température, eau) du dernier chargement du camion.
+- Aucun fichier SQL à exécuter.
+
+Version 7
+- « Directeur » devient « Gérant ».
+- Nouvel écran Statistiques (contrôleurs et gérant) : par mois, stocks, bilan, distribution par type, par jour et par camion, contrôle qualité.
 - Aucun fichier SQL à exécuter.

@@ -16,7 +16,7 @@ main{max-width:640px;margin:auto;padding:0 14px 48px}
 .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 8px;width:200px}.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--acc))}.orn i:last-child{background:linear-gradient(270deg,transparent,var(--acc))}.orn b{width:7px;height:7px;background:var(--acc);transform:rotate(45deg)}.top small{color:#b9ccdb}
 .top button{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;padding:10px}
 nav{position:sticky;top:0;z-index:3;margin:0 -14px;padding:10px 14px;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav.fill button{flex:1;padding:10px 4px;text-align:center}nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+nav.fill{gap:4px}nav.fill button{flex:1 0 auto;padding:10px 6px;text-align:center;font-size:13px}nav button{border-radius:999px;padding:8px 15px;color:var(--mute);box-shadow:none}nav button.on{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 button{font:inherit;touch-action:manipulation;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap}
 button:active{transform:scale(.98)}button.go{background:var(--acc);border-color:var(--acc);color:var(--accink)}button.sm{padding:7px 10px;font-size:13px;color:var(--mute)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
@@ -73,6 +73,10 @@ small{color:var(--mute)}h2{margin:0}
 .op summary time{font-size:12px;color:var(--mute);flex:none}.op summary b{font-size:13.5px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis}.op summary small{font-size:11.5px;max-width:62px;overflow:hidden;text-overflow:ellipsis;flex:none}.op summary .q{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;flex:none}
 .op summary::after{content:"›";color:var(--mute);font-size:18px;line-height:1;flex:none}.op[open] summary::after{transform:rotate(90deg)}.op[open] summary{background:color-mix(in srgb,var(--c) 9%,var(--card))}.op.nc summary{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
 .det{padding:4px 14px 12px;font-size:13.5px}.det .rw{padding:6px 0}.det .rw span{color:var(--mute)}.det .rw b{text-align:right}.det .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.mes .chips{padding:6px 0 0}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp .card{margin:0;text-align:center;padding:12px 6px;border-top:3px solid var(--c,var(--navy2))}.kp .num{font-size:21px;margin:2px 0;white-space:nowrap}.kp small{display:block;font-size:12px}
+.bil .rw b{font-variant-numeric:tabular-nums;white-space:nowrap}.bil .last{border-top:2px solid var(--ink);font-weight:800}
+.ty{border-top:1px solid var(--line);padding:9px 0}.ty:first-child{border-top:0}.ty summary{cursor:pointer;list-style:none}.ty summary::-webkit-details-marker{display:none}.ty .r2{font-size:14px}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:5px 0 2px}.bar i{display:block;height:100%;background:#178a4c;border-radius:9px}.ty .rw{padding:5px 0 5px 12px;font-size:13px}
+.days{display:flex;align-items:flex-end;gap:2px;height:96px;margin:8px 0 4px}.days i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:1px}.days i.z{background:var(--line)}
 .shp{display:block;width:100%;height:auto;margin:6px 0 4px}
 </style></head><body><main id="app"></main>
 <script>
@@ -87,7 +91,7 @@ T[5]=[0,null,161,195,250,312,367,417,468,523,584,648,713,777,843,915,993,1075,11
 9602,9735,9868,10000,10133,10265,10396,10528,10659,10790,10921,11051,11181,11311,11441,11571,11700,11830,11959,12088,12217,12346,12476,12605,12734,12863,12992,13121,13249,13377,
 13504,13631,13758,13884,14008,14133,14256,14378,14499,14619,14738,14857,14974,15091,15207,15322,15436,15549,15662,15774,15886,15997,16107,16216,16323,16430,16534,16637,16738,16837,
 16933,17028,17121,17211,17300,17387,17473,17556,17638,17718,17797,17873,17946,18012,18090,18133];
-const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',as:'Aspiration',ja:'Jaugeage'}, ROLE={admin:'Directeur',viewer:'Contrôleur',dist:'Distributeur'};
+const TT={de:'Dépotage',ch:'Chargement',di:'Distribution',as:'Aspiration',ja:'Jaugeage'}, ROLE={admin:'Gérant',viewer:'Contrôleur',dist:'Distributeur'};
 const K={tank:'Cuves',truck:'Camions citernes',dest:'Types d’avions et moteurs'};
 const IC={de:'<path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/>',ch:'<path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/>',di:'<path fill="currentColor" stroke="none" d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-1.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-3.5l8 1.5z"/>',ja:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',tank:'<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 7v10M17 7v10"/>',truck:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-2M2 16h2M9 16h4"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',doc:'<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>'};
 const MARK=w=>`<img src="icon-192.png" width="${w}" height="${w}" alt="AMRANE" style="display:block;border-radius:22%">`;
@@ -101,7 +105,7 @@ mk('tank','Station S3','S3-C1',50000,0,T[2]),mk('tank','Station S3','S3-C2',5000
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const esc=s=>String(s==='Directeur'?'Gérant':s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=v=>Math.round(v).toLocaleString('fr-FR');
 const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[],sit:[]}), Q=get('am_queue',[]), last=get('am_last',{}), tab='', note='', modal=null, cur=null, editId=null, skip=null;
@@ -247,6 +251,26 @@ function situ(adm){const t=sitFor(day),ed=adm&&day===ymd();
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div>`
  +(ed?`<form id="sit" class="card form"><label>Situation du jour (une ligne par information)<textarea name="t" rows="12" maxlength="4000">${esc(t)}</textarea></label><small>Sans modification, ce texte est repris automatiquement le lendemain.</small><button class="go">Enregistrer</button></form>`
  :`<div class="card">${t.split('\n').filter(l=>l.trim()).map(l=>`<div class="rw">${esc(l)}</div>`).join('')||'<small>Aucune situation enregistrée.</small>'}</div>`)}
+let month=ymd().slice(0,7);
+function stats(){const [y,m]=month.split('-').map(Number),a=new Date(y,m-1,1),b=new Date(y,m,1),cur=month===ymd().slice(0,7);
+ const between=(x,z)=>D.ops.filter(o=>{const t=new Date(o.at);return t>=x&&t<z}),ops=between(a,b),of=t=>ops.filter(o=>o.type===t),sum=l=>l.reduce((s,o)=>s+o.q,0);
+ const total=t=>D.refs.filter(r=>!r.off&&r.kind!=='dest').reduce((s,r)=>s+stock(r.id,t),0);
+ const s0=total(a),s1=total(b),de=of('de'),di=of('di'),as=of('as'),ch=of('ch'),DI=sum(di),DE=sum(de),AS=sum(as),ec=Math.round(s1-s0-DE+DI-AS);
+ const prev=sum(between(new Date(y,m-2,1),a).filter(o=>o.type==='di')),evo=prev?Math.round((DI-prev)/prev*100):null;
+ const kp=(t,v,sub,c)=>`<div class="card" style="--c:${c}"><small>${t}</small><div class="num">${n(v)} L</div><small>${sub}</small></div>`;
+ const nb=(l,w)=>`${l.length} ${w}${l.length>1?'s':''}`;
+ const group=(l,f)=>{const g=new Map();l.forEach(o=>{const k=f(o),x=g.get(k)||[];x.push(o);g.set(k,x)});return [...g].sort((p,q)=>sum(q[1])-sum(p[1]))};
+ const bars=(id,list,sub,unit)=>list.length?`<div class="card">${list.map(([k,l])=>`<details class="ty" data-op="${esc(id+k)}"${opened.has(id+k)?' open':''}><summary><div class="r2"><b>${esc(k)}</b><b>${n(sum(l))} L</b></div><div class="bar"><i style="width:${sum(l)/sum(list[0][1])*100}%"></i></div><small>${nb(l,unit)} · ${Math.round(sum(l)/DI*100)} % · moyenne ${n(sum(l)/l.length)} L</small></summary>${group(l,sub).map(([j,z])=>`<div class="rw"><span>${esc(j)} <small>(${z.length})</small></span><b class="q">${n(sum(z))} L</b></div>`).join('')}</details>`).join('')}</div>`:'';
+ const sec=t=>`<div class="sec"><span>${t}</span></div>`;
+ const nbj=new Date(y,m,0).getDate(),days=Array.from({length:nbj},(_,i)=>sum(di.filter(o=>new Date(o.at).getDate()===i+1))),max=Math.max(...days),act=days.filter(v=>v>0).length;
+ let h=`<div class="card"><label>Mois<input type="month" name="month" value="${month}" max="${ymd().slice(0,7)}"></label></div>`
+ +`<div class="kp">${kp('Stock début mois',s0,'au 01/'+String(m).padStart(2,'0'),'var(--navy2)')}${kp(cur?'Stock actuel':'Stock fin mois',s1,(s1>=s0?'+':'')+n(s1-s0)+' L sur le mois','var(--info)')}${kp('Total dépotage',DE,nb(de,'réception'),'#5b6bd6')}${kp('Total distribution',DI,nb(di,'ravitaillement')+(evo===null?'':` · ${evo>=0?'▲':'▼'} ${Math.abs(evo)} % / mois préc.`),'#178a4c')}</div>`;
+ h+=sec('Bilan du mois')+`<div class="card bil">${[['Stock début',n(s0)],['+ Dépotage',n(DE)],['− Distribution',n(DI)],AS&&['+ Aspiration',n(AS)],ec&&['± Écart jaugeage et ajustements',(ec>0?'+':'')+n(ec)]].filter(Boolean).map(([k,v])=>`<div class="rw"><span>${k}</span><b>${v} L</b></div>`).join('')}<div class="rw last"><span>${cur?'Stock actuel':'Stock fin'}</span><b>${n(s1)} L</b></div></div>`;
+ if(di.length){h+=sec('Distribution par type')+bars('ty:',group(di,o=>o.dtype||'Autre'),o=>'N°'+(o.dnum||'—'),'ravitaillement')
+  +sec('Distribution par jour')+`<div class="card"><div class="days">${days.map((v,i)=>`<i class="${v?'':'z'}" style="height:${v?v/max*100:2}%" title="${i+1} : ${n(v)} L"></i>`).join('')}</div><div class="r2"><small>1</small><small>${nbj}</small></div><div class="rw"><span>Moyenne par jour d’activité</span><b class="q">${n(DI/act)} L</b></div><div class="rw"><span>Jour le plus chargé</span><b class="q">${String(days.indexOf(max)+1).padStart(2,'0')}/${String(m).padStart(2,'0')} · ${n(max)} L</b></div></div>`
+  +sec('Distribution par camion')+bars('tr:',group(di,o=>full_(o.src)),o=>o.dtype||'Autre','ravitaillement')}
+ if(ch.length){const bad=ch.filter(o=>o.eau==='pos').length;h+=sec('Contrôle qualité')+`<div class="card"><div class="rw"><span>Chargements (${ch.length})</span><b class="q">${n(sum(ch))} L</b></div><div class="rw"><span>Non conformes (eau)</span><b class="q ${bad?'neg':'okt'}">${bad}</b></div></div>`}
+ return h}
 function today(){const d=new Date().toDateString();
  const l=D.ops.filter(o=>o.by===me.name&&new Date(o.at).toDateString()===d).reverse();
  return l.length?`<div class="sec"><span>Aujourd’hui</span><span>${l.length}</span></div>`+opList(l,false):''}
@@ -263,14 +287,15 @@ function render(){
  if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(120)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
   :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p></div>`;return}
  const adm=me.role==='admin', dist=me.role==='dist';
- const tabs=me.role==='viewer'?['stock','hi','sit']:['stock','de','ch','di','as','hi','sit','set'];
+ const tabs=me.role==='viewer'?['stock','hi','sit','stat']:['stock','de','ch','di','as','hi','stat','sit','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
  let h=`<div class="top"><span class="mark">${MARK(48)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
-  +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
+  +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',stat:'Statistiques',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
  if(dist)h+=`<div class="tiles t3"><button class="tile ch" data-open="ch">${svg('ch',28)}Chargement</button><button class="tile di" data-open="di">${svg('di',28)}Distribution</button><button class="tile as" data-open="as">${svg('as',28)}Aspiration</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
  else if(tab==='hi')h+=me.role==='viewer'?histV():hist();
  else if(tab==='sit')h+=situ(adm);
+ else if(tab==='stat')h+=stats();
  else if(TT[tab]){
   if(adm&&modal!=='ed')h+=`<div class="card">${opForm(tab)}</div>`;
   h+=opList(D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40),adm,true)}
@@ -283,14 +308,14 @@ function render(){
  else if(modal)h+=`<div class="ov"><div class="dlg"><div class="hd"><h2>${TT[modal]}</h2><button class="sm" data-close>Fermer</button></div><p id="msg">${esc(note)}</p>${opForm(modal)}</div></div>`;
  app.innerHTML=DEFS+h;wire()}
 
-app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(f?.id==='op'&&(nm==='src'||nm==='at'))showMes(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
+app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(nm==='month'){month=e.target.value||ymd().slice(0,7);return render()}if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(f?.id==='op'&&(nm==='src'||nm==='at'))showMes(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
 const mm=t=>($('.ov #msg')||$('#msg')).textContent=t;
 app.oninput=e=>{if(e.target.name==='h'){const f=e.target.form,x=e.target.value,q=litres(ref(cur),+x);f.q.value=x===''||isNaN(q)?'':q;mm(x!==''&&isNaN(q)?'Hauteur hors barème.':'')}};
 app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));note='';
  const mid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),fail=m=>{note=m;mm(m)};
  if(f.id==='login'){code=v.c;me=null;return rpc('am_pull',{}).then(r=>{me=r.me;D=r.data;Q=[];save();render()}).catch(x=>{note=x.message;render()})}
  if(f.id==='op'){const ed=modal==='ed'?D.ops.find(x=>x.id===editId):null,q=+v.q,src=tab==='as'?'':tab==='ch'&&v.mode==='t'?v.tsrc:v.src;skip=ed?.id;
-  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&(tab==='ch'||tab==='di')&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du directeur.':(tab==='ch'||tab==='di')&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
+  const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&(tab==='ch'||tab==='di')&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du gérant.':(tab==='ch'||tab==='di')&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
   skip=null;if(err)return fail(err);
   const op={id:ed?ed.id:mid(),type:tab,at:ed?new Date(v.at).toISOString():new Date().toISOString(),src:tab==='de'?'':src,dst:tab==='di'?'':v.dst,q,by:ed?ed.by:me.name};
   if(tab==='de')op.bl=v.bl.trim().toUpperCase();

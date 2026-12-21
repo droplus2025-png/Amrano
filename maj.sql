@@ -42,7 +42,7 @@ declare u am_user; begin
 create function am_push(p_code text, p_op jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare u am_user := am_who(p_code, '{admin,dist}'); begin
  if coalesce(p_op->>'type','') not in ('de','ch','di','as','ja') or coalesce((p_op->>'q')::numeric,-1)<0 or (p_op->>'type'<>'ja' and (p_op->>'q')::numeric=0) then raise exception 'Saisie invalide'; end if;
- if u.role='dist' and p_op->>'type' in ('de','ja') then raise exception 'Réservé au directeur'; end if;
+ if u.role='dist' and p_op->>'type' in ('de','ja') then raise exception 'Réservé au gérant'; end if;
  insert into am_op(id,d) values(p_op->>'id', p_op||jsonb_build_object('by',u.name)) on conflict do nothing; end $$;
 
 create function am_edit(p_code text, p_op jsonb) returns void language plpgsql security definer set search_path=public as $$
@@ -63,5 +63,5 @@ begin
   ||(select coalesce(sum(hashtext(day::text||txt)),0) from am_sit)||'/'
   ||(select count(*) from am_user); end $$;
 
--- Secours : si vous avez perdu le code du directeur, le remplacer directement ici (remplacer NOUVEAU-CODE-LONG) :
+-- Secours : si vous avez perdu le code du gérant, le remplacer directement ici (remplacer NOUVEAU-CODE-LONG) :
 -- update am_user set h=sha256(convert_to('NOUVEAU-CODE-LONG','UTF8')) where role='admin';
