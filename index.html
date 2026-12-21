@@ -77,6 +77,9 @@ small{color:var(--mute)}h2{margin:0}
 .bil .rw b{font-variant-numeric:tabular-nums;white-space:nowrap}.bil .last{border-top:2px solid var(--ink);font-weight:800}
 .ty{border-top:1px solid var(--line);padding:9px 0}.ty:first-child{border-top:0}.ty summary{cursor:pointer;list-style:none}.ty summary::-webkit-details-marker{display:none}.ty .r2{font-size:14px}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:5px 0 2px}.bar i{display:block;height:100%;background:#178a4c;border-radius:9px}.ty .rw{padding:5px 0 5px 12px;font-size:13px}
 .days{display:flex;align-items:flex-end;gap:2px;height:96px;margin:8px 0 4px}.days i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:1px}.days i.z{background:var(--line)}
+.band{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px;padding:11px 14px;border-radius:12px;background:var(--navy2);color:#fff}.band span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.band b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid .nm{display:flex;justify-content:space-between;align-items:center;gap:4px}.grid .nm span{min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}.grid .nm em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;margin-left:auto}.ft .cm{font-weight:800;font-size:14px;color:var(--ink)}
+@media(max-width:385px){.grid .nm span{font-size:13px}.grid .nm em{font-size:12px}}
 .shp{display:block;width:100%;height:auto;margin:6px 0 4px}
 </style></head><body><main id="app"></main>
 <script>
@@ -131,6 +134,9 @@ const nonconf=id=>{const l=D.ops.filter(o=>o.type==='ch'&&o.dst===id&&o.eau==='p
 const full=r=>{if(r.kind==='dest')return r.type;const m=r.kind==='tank'&&r.num.match(/^S(\d+)-C(\d+)$/);return m?`Station ${m[1]} Cuve ${m[2]}`:r.type+' '+r.num};
 const stock=(id,t)=>D.ops.reduce((s,o)=>(o.id===skip||(t&&new Date(o.at)>=t))?s:o.type==='ja'?(o.dst===id?o.q:s):s+(o.dst===id?o.q:0)-(o.src===id?o.q:0),ref(id)?.init||0);
 const litres=(r,x)=>{const a=r?.cal;if(!a)return x;if(x<0||x>a.length-1)return NaN;const i=Math.floor(x);if(a[i]==null||(x>i&&a[i+1]==null))return NaN;return Math.round(i===a.length-1?a[i]:a[i]+(a[i+1]-a[i])*(x-i))};
+// Barème inversé : quantité (L) -> hauteur (cm)
+const hauteur=(r,q)=>{const a=r?.cal;if(!a)return null;if(q<=0)return 0;let i=0;for(let j=1;j<a.length;j++){if(a[j]==null)continue;if(q<=a[j])return i+(j-i)*(q-a[i])/(a[j]-a[i]||1);i=j}return null};
+const cmTxt=(r,q)=>{const h=hauteur(r,q);return h==null?'— cm':h.toLocaleString('fr-FR',{maximumFractionDigits:1})+' cm'};
 const O=a=>a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
 const tlabel=r=>{const m=r.num.match(/C(\d+)$/);return m?'Cuve '+m[1]:r.num}, slabel=s=>s.replace(/^Station S(\d+)$/,'Station $1');
 const opts=(k,f=()=>1)=>O(D.refs.filter(r=>r.kind===k&&!r.off&&f(r)).map(r=>[r.id,k==='tank'?tlabel(r):full(r)]));
@@ -227,12 +233,13 @@ function shape(r,s){const tk=r.kind==='tank',p=Math.max(0,Math.min(1,s/r.cap||0)
  return `<svg class="shp" viewBox="${d.vb}" role="img" aria-label="${esc(full(r))} : ${n(s)} L">${d.flip?`<g transform="translate(262 0) scale(-1 1)">${art}</g>`:art}<text x="${tx}" y="${(y0+y1)/2+7}" text-anchor="middle" font-size="${d.fs}" font-weight="800" fill="${neg?'#b3261e':'#10212e'}" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif">${n(s)} L</text></svg>`}
 function tile(r,t,adm){const s=stock(r.id,t),st=t?'':'s-'+(r.st||'ok'),pct=Math.max(0,Math.round(s/r.cap*100||0));
  const tag=!t&&r.st&&r.st!=='ok'?`<span class="tag${r.st==='ms'?' ms':''}">${r.kind==='tank'?'[Indisponible]':r.st==='ms'?'Mission':'Indisponible'}</span>`:!t&&r.kind==='truck'&&nonconf(r.id)?'<span class="tag">Eau 🚫</span>':'';
- return `<div class="card ${st}${adm&&!t?' c':''}" ${t||!adm?'':`data-card="${esc(r.id)}"`}><div class="nm"><span>${esc(full(r))}</span></div>${shape(r,s)}<div class="r2 ft"><small>${pct} %</small>${tag||`<small>${n(r.cap)} L</small>`}</div></div>`}
+ return `<div class="card ${st}${adm&&!t?' c':''}" ${t||!adm?'':`data-card="${esc(r.id)}"`}><div class="nm"><span>${esc(r.kind==='tank'?tlabel(r):full(r))}</span><em>${pct} %</em></div>${shape(r,s)}<div class="r2 ft"><small class="cm">${cmTxt(r,s)}</small>${tag||`<small>${n(r.cap)} L</small>`}</div></div>`}
+const band=(name,l,t)=>`<div class="band"><span>${esc(name)}</span><b>${n(l.reduce((s,r)=>s+stock(r.id,t),0))} L</b></div>`;
 function levels(t,adm){const raw=k=>D.refs.filter(r=>r.kind===k&&!r.off).reduce((s,r)=>s+stock(r.id,t),0),sum=k=>n(raw(k));
  const tk=D.refs.filter(r=>r.kind==='tank'&&!r.off),tr=D.refs.filter(r=>r.kind==='truck'&&!r.off);
  return `<div class="stats"><div class="card"><small>Cuves</small><div class="num">${sum('tank')} <small>L</small></div></div><div class="card"><small>Citernes</small><div class="num">${sum('truck')} <small>L</small></div></div><div class="card"><small>Total</small><div class="num">${n(raw('tank')+raw('truck'))} <small>L</small></div></div></div>`
-  +types('tank').map(s=>`<div class="sec"><span>${esc(slabel(s))}</span></div><div class="grid">${tk.filter(r=>r.type===s).map(r=>tile(r,t,adm)).join('')}</div>`).join('')
-  +`<div class="sec"><span>Camions citernes</span></div><div class="grid">${tr.map(r=>tile(r,t,adm)).join('')}</div>`}
+  +types('tank').map(s=>{const l=tk.filter(r=>r.type===s);return band(slabel(s),l,t)+`<div class="grid">${l.map(r=>tile(r,t,adm)).join('')}</div>`}).join('')
+  +band('Camions citernes',tr,t)+`<div class="grid">${tr.map(r=>tile(r,t,adm)).join('')}</div>`}
 function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1);
  const ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b});
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+(ops.length?`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+opList(ops,me.role==='admin'):'<p><small>Aucune opération ce jour.</small></p>')}

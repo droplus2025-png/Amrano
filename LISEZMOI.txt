@@ -49,3 +49,8 @@ Version 7
 - « Directeur » devient « Gérant ».
 - Nouvel écran Statistiques (contrôleurs et gérant) : par mois, stocks, bilan, distribution par type, par jour et par camion, contrôle qualité.
 - Aucun fichier SQL à exécuter.
+
+Version 8
+- Pourcentage en haut à droite de chaque carte ; hauteur en cm en bas (calculée par le barème).
+- Bandeau par station et pour les camions citernes, avec la quantité totale.
+- Aucun fichier SQL à exécuter.
