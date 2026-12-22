@@ -54,3 +54,13 @@ Version 8
 - Pourcentage en haut à droite de chaque carte ; hauteur en cm en bas (calculée par le barème).
 - Bandeau par station et pour les camions citernes, avec la quantité totale.
 - Aucun fichier SQL à exécuter.
+
+Version 9
+ORDRE DE MISE À JOUR : 1) exécuter maj2.sql dans Supabase (SQL Editor) ; 2) remplacer tous les fichiers de l'application ; 3) chaque utilisateur se reconnecte une fois.
+(Installation neuve : amrane.sql puis maj2.sql.)
+- Hors ligne : saisies conservées et renvoyées automatiquement, indicateur d'état (touchez-le pour synchroniser), marque ⏳ sur les saisies en attente, bandeau des saisies refusées.
+- Comptes : jeton de session, verrouillage après inactivité (réglable), blocage après 8 codes faux, utilisateurs distributeurs ou contrôleurs, activer/désactiver, nouveau code, accès contrôleur sans code réglable.
+- Historique : recherche et filtres (dates, opération, personne, camion, avion, texte libre).
+- Statistiques : autonomie, sorties et réceptions par cuve, pertes/écarts, comparatif 6 mois.
+- Langue : bouton FR / ع (arabe, de droite à gauche).
+- Camions sans barème : pas de hauteur en cm, la jauge se lit directement en litres.

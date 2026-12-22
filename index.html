@@ -80,6 +80,18 @@ small{color:var(--mute)}h2{margin:0}
 .band{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px;padding:11px 14px;border-radius:12px;background:var(--navy2);color:#fff}.band span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.band b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .grid .nm{display:flex;justify-content:space-between;align-items:center;gap:4px}.grid .nm span{min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}.grid .nm em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;margin-left:auto}.ft .cm{font-weight:800;font-size:14px;color:var(--ink)}
 @media(max-width:385px){.grid .nm span{font-size:13px}.grid .nm em{font-size:12px}}
+.top .pill{padding:1px 9px;font-size:12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;border:0;font-weight:600}.top .pill.off{background:#c0392b}.top .pill.wait{background:#d98200}.pd{font-style:normal;font-size:12px;flex:none}
+.rj{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}.rj .rw{display:grid;gap:2px;padding:6px 0;border-top:1px solid var(--line)}.rj small{color:var(--bad)}
+.usr.off{opacity:.6}.usr .tg{font-size:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;padding:2px 9px}.usr .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-start}.usr .rs{flex:1 0 100%}.usr .rs summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:10px}.usr .rs form{margin-top:8px}
+.sm.wide{width:100%;margin:12px 0 0;padding:11px;border:1px solid var(--line);background:var(--card);border-radius:12px;color:var(--ink);font-weight:600}
+.aut{text-align:center;margin:12px 0}.aut .num{font-size:26px;font-weight:800;color:var(--navy2)}.aut small{display:block}
+.cmp .cr{display:grid;grid-template-columns:.7fr 1.35fr 1.35fr .9fr;gap:6px;align-items:center;padding:7px 0;font-size:12.5px;border-top:1px solid var(--line);position:relative}.cmp .cr:first-child{border-top:0}.cmp .cr.hd{font-size:11px;color:var(--mute);font-weight:700}.cmp .cr.now{font-weight:800}.cmp .cr span{position:relative;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums}.cmp .bx{position:absolute;left:0;bottom:-1px;height:3px;border-radius:3px;opacity:.7}
+.okt{color:var(--ok)}
+.top .lg{padding:8px 11px;font-weight:700;font-size:15px}.login .lg{justify-self:center;border-radius:999px;padding:8px 18px}
+[dir=rtl] .s-ok{box-shadow:inset -4px 0 0 var(--ok),var(--shadow)}[dir=rtl] .s-ko{box-shadow:inset -4px 0 0 var(--bad),var(--shadow)}[dir=rtl] .s-ms{box-shadow:inset -4px 0 0 var(--info),var(--shadow)}
+[dir=rtl] .op summary{border-left:0;border-right:4px solid var(--c)}[dir=rtl] .op.nc summary{border-right-color:var(--bad)}[dir=rtl] .op summary::after{content:"‹"}[dir=rtl] .op[open] summary::after{transform:rotate(-90deg)}
+[dir=rtl] .det .rw b{text-align:left}[dir=rtl] .grid .nm em{margin-left:0;margin-right:auto}[dir=rtl] .cmp .bx{left:auto;right:0}[dir=rtl] .usr .acts{justify-content:flex-start}
+[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea{text-align:start}[dir=rtl] .kp small,[dir=rtl] .aut small{direction:rtl}
 .shp{display:block;width:100%;height:auto;margin:6px 0 4px}
 </style></head><body><main id="app"></main>
 <script>
@@ -111,32 +123,62 @@ const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s==='Directeur'?'Gérant':s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const n=v=>Math.round(v).toLocaleString('fr-FR');
 const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[],sit:[]}), Q=get('am_queue',[]), last=get('am_last',{}), tab='', note='', modal=null, cur=null, editId=null, skip=null;
+let day=ymd(), code=get('am_code',''), me=get('am_me',null), D=get('am_data',{refs:DEMO?SEED:[],ops:[],users:[],sit:[]}), Q=get('am_queue',[]), last=get('am_last',{}), rej=get('am_rej',[]), lastSync=get('am_ls',0), net=true, pend=new Set(), lastAct=Date.now(), tab='', note='', modal=null, cur=null, editId=null, skip=null;
 
-async function rpc(f,a){const r=await fetch(URL_DB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY_DB,Authorization:'Bearer '+KEY_DB,'Content-Type':'application/json'},body:JSON.stringify({p_code:code,...a})});
- const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
- if(!r.ok){const e=Error(j?.message||r.status);e.st=r.status;e.refus=[400,401,403,404,409,422].includes(r.status);throw e}return j}
-const save=()=>{put('am_data',D);put('am_queue',Q);put('am_me',me);put('am_code',code);put('am_last',last)};
+async function rpc(f,a,c=code){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);let r,t;
+ try{r=await fetch(URL_DB+'/rest/v1/rpc/'+f,{method:'POST',signal:ac.signal,headers:{apikey:KEY_DB,Authorization:'Bearer '+KEY_DB,'Content-Type':'application/json'},body:JSON.stringify({p_code:c,...a})});t=await r.text()}finally{clearTimeout(tm)}
+ let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok){const e=Error(j?.message||r.status);e.st=r.status;e.refus=[400,403,404,409,422].includes(r.status);throw e}return j}
+const save=()=>{put('am_rej',rej);put('am_ls',lastSync);put('am_data',D);put('am_queue',Q);put('am_me',me);put('am_code',code);put('am_last',last)};
 let busy=false,ver='';
-async function sync(){if(DEMO||!me||busy)return;busy=true;const before=JSON.stringify([D,me,Q.length,note]);
- try{while(Q.length){try{await rpc(Q[0].f,Q[0].a)}catch(e){if(!e.refus)throw e;note='Refusé par le serveur : '+e.message}Q.shift();save()}
+const mineIdx=()=>Q.findIndex(x=>!x.u||x.u===me?.name);
+const lbl=it=>{const o=it.a?.p_op;return o?`${TT[o.type]||''} ${n(o.q||0)} L`:({am_del:'Suppression',am_ref:'Réglage',am_sit_set:'Situation',am_user:'Nouvel utilisateur',am_user_set:'Utilisateur',am_user_reset:'Nouveau code',am_unuser:'Suppression utilisateur',am_cfg_set:'Sécurité'}[it.f]||it.f)};
+async function sync(){if(DEMO||!me||busy)return;busy=true;const before=JSON.stringify([D,me,Q.length,note,net,rej.length]);
+ try{for(let i;(i=mineIdx())>=0;){const it=Q[i];
+   try{await rpc(it.f,it.a)}catch(e){if(!e.refus)throw e;rej.push({at:Date.now(),txt:lbl(it),msg:e.message})}
+   Q.splice(i,1);save()}
   let v=null;try{v=await rpc('am_ver',{})}catch(e){if(e.st!==404)throw e}
-  if(v===null||v!==ver){const r=await rpc('am_pull',{});if(!Q.length){D=r.data;ver=v}me=r.me;save()}}
- catch(e){if([400,401,403].includes(e.st)){note=e.message;me=null;save()}}
+  if(v===null||v!==ver){const r=await rpc('am_pull',{});if(mineIdx()<0){D=r.data;ver=v}me=r.me}
+  net=true;lastSync=Date.now();save()}
+ catch(e){if(e.st===401){note='Session expirée : reconnectez-vous. Vos saisies sont conservées.';me=null;code='';D={refs:[],ops:[],users:[],sit:[],cfg:D.cfg};ver='';save()}
+  else if([400,403].includes(e.st)){note=e.message;me=null;save()}
+  else net=false}
  busy=false;
- if(before!==JSON.stringify([D,me,Q.length,note]))soft()}
+ if(before!==JSON.stringify([D,me,Q.length,note,net,rej.length]))soft()}
+function enter(c){code=c;return rpc('am_pull',{}).then(p=>{me=p.me;if(mineIdx()<0)D=p.data;else D={...D,cfg:p.data.cfg,users:p.data.users};ver='';tab='';net=true;lastSync=Date.now();save();render();sync()}).catch(x=>{code='';note=x.st?x.message:'Connexion impossible : vérifiez le réseau.';render()})}
+function login(c){note='';me=null;return rpc('am_login',{},c).then(r=>{
+  if(r.err){note=r.err==='locked'?'Trop de tentatives. Réessayez dans 15 minutes.':'Code incorrect.';return render()}
+  return enter(r.tok)}).catch(x=>{if(x.st===404)return enter(c);note=x.st?x.message:'Connexion impossible : vérifiez le réseau.';render()})}
+function logout(msg=''){const c=code;if(c&&!DEMO)rpc('am_logout',{},c).catch(()=>{});me=null;code='';tab='';modal=null;if(!DEMO)D={refs:[],ops:[],users:[],sit:[],cfg:D.cfg};ver='';note=msg;save();render()}
 function soft(){if(!modal&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))render()}
-function send(f,a){if(!DEMO)Q.push({f,a});save();render();sync()}
+function send(f,a){if(!DEMO)Q.push({f,a,u:me?.name});save();render();sync()}
+
+const AR={"Gestion du carburant": "تسيير الوقود", "Mode démonstration : les données restent sur cet appareil.": "وضع تجريبي: تبقى البيانات على هذا الجهاز.", "Entrer comme contrôleur": "الدخول كمراقب", "Entrer comme distributeur": "الدخول كموزّع", "Entrer comme gérant": "الدخول كمسيّر", "(démo)": "(تجريبي)", "Code secret": "الرمز السري", "Entrer": "دخول", "Consulter sans code": "الاطلاع دون رمز", "Quitter": "خروج", "Stocks": "المخزون", "Historique": "السجل", "Situation": "الوضعية", "Statistiques": "الإحصائيات", "Réglages": "الإعدادات", "Dépotages": "التفريغات", "Dépotage": "التفريغ", "Chargements": "التحميلات", "Chargement": "التحميل", "Distributions": "التوزيعات", "Distribution": "التوزيع", "Aspirations": "عمليات السحب", "Aspiration": "السحب", "Jaugeage": "القياس", "Cuves": "الخزانات", "Cuve": "الخزان", "Station": "المحطة", "Camions citernes": "الشاحنات الصهريجية", "Camion citerne (destination)": "الشاحنة الصهريجية (الوجهة)", "Camion citerne (source)": "الشاحنة الصهريجية (المصدر)", "Vers le camion citerne": "إلى الشاحنة الصهريجية", "Camion citerne": "الشاحنة الصهريجية", "Camion": "الشاحنة", "Citernes": "الصهاريج", "Total": "المجموع", "Gérant": "المسيّر", "Contrôleur (avec code)": "مراقب (برمز)", "Contrôleur": "المراقب", "Distributeur": "الموزّع", "Stock début de la journée": "مخزون بداية اليوم", "Stock fin de la journée": "مخزون نهاية اليوم", "Stock début mois": "مخزون بداية الشهر", "Stock fin mois": "مخزون نهاية الشهر", "Stock actuel": "المخزون الحالي", "Stock début": "مخزون البداية", "Stock fin": "مخزون النهاية", "Stock initial (L)": "المخزون الابتدائي (L)", "Stock initial": "المخزون الابتدائي", "Journée": "اليوم", "Volumes à la fin de la journée": "الكميات في نهاية اليوم", "Opérations du jour": "عمليات اليوم", "Aucune opération ce jour.": "لا توجد عمليات في هذا اليوم.", "Aujourd’hui": "اليوم", "Aucune situation enregistrée.": "لا توجد وضعية مسجّلة.", "Situation du jour (une ligne par information)": "وضعية اليوم (سطر لكل معلومة)", "Sans modification, ce texte est repris automatiquement le lendemain.": "إن لم يُعدَّل، يُنقل هذا النص تلقائيًا إلى اليوم التالي.", "Quantité mesurée": "الكمية المقاسة", "Quantité (L)": "الكمية (L)", "Quantité": "الكمية", "Qté (L)": "الكمية (L)", "Capacité (L)": "السعة (L)", "Capacité": "السعة", "Date et heure": "التاريخ والوقت", "Opération": "العملية", "Effectué par": "المنفّذ", "Réservoir": "الخزان", "Hauteur": "الارتفاع", "Écart": "الفارق", "De": "من", "Vers": "إلى", "Source": "المصدر", "Mesures reprises du chargement du": "قياسات مأخوذة من تحميل", "Mesures du chargement du": "قياسات تحميل", "Aucune mesure de chargement pour ce camion.": "لا توجد قياسات تحميل لهذه الشاحنة.", "Densité 15 °C": "الكثافة عند 15 °C", "Densité": "الكثافة", "Cond. (pS/m)": "الناقلية (pS/m)", "Cond": "الناقلية", "Température (°C)": "الحرارة (°C)", "Temp": "الحرارة", "Présence d’eau": "وجود الماء", "Eau": "الماء", "Négatif ✔️": "سلبي ✔️", "Positif 🚫": "إيجابي 🚫", "négatif ✔️": "سلبي ✔️", "positif 🚫": "إيجابي 🚫", "🚫 Produit non conforme, impropre à la distribution": "🚫 منتوج غير مطابق، غير صالح للتوزيع", "Présence d’eau : produit impropre à la distribution.": "وجود ماء: المنتوج غير صالح للتوزيع.", "🚫 Produit non conforme": "🚫 منتوج غير مطابق", "Produit non conforme": "منتوج غير مطابق", "Type d’avion ou engin": "نوع الطائرة أو الآلية", "N° de l’avion ou de l’engin": "رقم الطائرة أو الآلية", "Type d’avion": "نوع الطائرة", "Types d’avions et moteurs": "أنواع الطائرات والمحركات", "N° BL": "رقم BL", "BL n°": "BL رقم", "Ex.": "مثال", "Enregistrer les modifications": "حفظ التعديلات", "Enregistrer": "حفظ", "Fermer": "إغلاق", "Modifier ·": "تعديل ·", "Modifier": "تعديل", "Supprimer": "حذف", "Retirer": "إزالة", "Ajouter": "إضافة", "Valider": "تأكيد", "Confirmer ?": "تأكيد؟", "Compris": "مفهوم", "Type": "النوع", "Numéro": "الرقم", "Disponible": "متاح", "[Indisponible]": "[غير متاح]", "Indisponible": "غير متاح", "Mission": "مهمة", "Eau 🚫": "ماء 🚫", "Autre": "أخرى", "Aucun type d’avion enregistré : à ajouter par le gérant (Réglages).": "لا يوجد نوع طائرة مسجّل: يضيفه المسيّر (الإعدادات).", "Jauge graduée directement en litres : saisir la quantité lue.": "المسطرة مدرّجة باللتر مباشرة: أدخل الكمية المقروءة.", "Mon code secret": "رمزي السري", "Nouveau code (8 caractères minimum)": "رمز جديد (8 أحرف على الأقل)", "Répéter le nouveau code": "أعد كتابة الرمز الجديد", "Changer mon code": "تغيير رمزي", "Nouveau code (4 caractères minimum)": "رمز جديد (4 أحرف على الأقل)", "Nouveau code": "رمز جديد", "Disponible après connexion à la base de données.": "متاح بعد الاتصال بقاعدة البيانات.", "Les comptes personnels s’activent après connexion à la base de données.": "تُفعَّل الحسابات الشخصية بعد الاتصال بقاعدة البيانات.", "Sécurité": "الأمان", "Utilisateurs": "المستخدمون", "Verrouillage après inactivité": "القفل بعد الخمول", "Jamais": "أبدًا", "jamais": "أبدًا", "5 minutes": "5 دقائق", "15 minutes": "15 دقيقة", "30 minutes": "30 دقيقة", "1 heure": "ساعة", "Accès contrôleur sans code": "دخول المراقب بدون رمز", "Autorisé": "مسموح", "Interdit : code obligatoire": "ممنوع: الرمز إلزامي", "Dernière connexion :": "آخر دخول:", "Désactiver": "تعطيل", "Activer": "تفعيل", "Désactivé": "معطّل", "à l’instant": "الآن", "Nom de l’utilisateur": "اسم المستخدم", "Code secret personnel (4 caractères minimum)": "رمز سري شخصي (4 أحرف على الأقل)", "Nom": "الاسم", "Rôle": "الدور", "Code": "الرمز", "Hors ligne": "غير متصل", "en attente · envoi…": "في الانتظار · جارٍ الإرسال…", "en attente": "في الانتظار", "données de": "بيانات", "À jour": "محدَّث", "saisies refusées par le serveur": "إدخالات رفضها الخادم", "saisie refusée par le serveur": "إدخال رفضه الخادم", "Code incorrect.": "الرمز غير صحيح.", "Trop de tentatives. Réessayez dans 15 minutes.": "محاولات كثيرة. أعد المحاولة بعد 15 دقيقة.", "Connexion impossible : vérifiez le réseau.": "تعذّر الاتصال: تحقق من الشبكة.", "Session expirée : reconnectez-vous. Vos saisies sont conservées.": "انتهت الجلسة: أعد تسجيل الدخول. إدخالاتك محفوظة.", "Session verrouillée après inactivité. Saisies en attente conservées.": "أُقفلت الجلسة بعد مدة خمول. الإدخالات المعلّقة محفوظة.", "Des saisies ne sont pas encore envoyées.": "توجد إدخالات لم تُرسل بعد.", "Source et destination identiques.": "المصدر والوجهة متطابقان.", "🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du gérant.": "🚫 منتوج غير مطابق في هذه الشاحنة: يُمنع استعمالها حتى يُجري المسيّر قياسًا.", "Hauteur hors barème.": "الارتفاع خارج جدول المعايرة.", "Valeur supérieure à la capacité.": "القيمة أكبر من السعة.", "Choisissez un code différent de l’actuel.": "اختر رمزًا مختلفًا عن الحالي.", "Les deux codes sont différents.": "الرمزان مختلفان.", "✔️ Code secret modifié.": "✔️ تم تغيير الرمز السري.", "Saisie invalide": "إدخال غير صالح", "Réservé au gérant": "خاص بالمسيّر", "Accès refusé": "الوصول مرفوض", "Code trop court": "الرمز قصير جدًا", "Ce code est déjà utilisé": "هذا الرمز مستعمل بالفعل", "Nom ou code déjà utilisé": "الاسم أو الرمز مستعمل بالفعل", "Nom invalide": "اسم غير صالح", "Rôle invalide": "دور غير صالح", "Réglage invalide": "إعداد غير صالح", "Session expirée, reconnectez-vous": "انتهت الجلسة، أعد تسجيل الدخول", "Accès réservé : code obligatoire": "الدخول مقيّد: الرمز إلزامي", "Recherche et filtres": "بحث وتصفية", "Retour à la journée": "العودة إلى اليوم", "Du": "من", "Au": "إلى", "Personne": "الشخص", "Tous": "الكل", "Toutes": "الكل", "Recherche libre (n° d’avion, BL, cuve…)": "بحث حر (رقم الطائرة، BL، الخزان…)", "Rechercher": "بحث", "Réinitialiser": "إعادة ضبط", "Langue": "اللغة", "Aucune opération ne correspond.": "لا توجد عملية مطابقة.", "150 premières opérations affichées : affinez la recherche.": "عُرضت أول 150 عملية: ضيّق البحث.", "opérations": "عمليات", "opération": "عملية", "Mois": "الشهر", "Autonomie estimée (moyenne des 30 derniers jours)": "الاستقلالية المقدّرة (متوسط آخر 30 يومًا)", "jours": "يومًا", "par jour": "في اليوم", "épuisement vers le": "النفاد حوالي", "sur le mois": "خلال الشهر", "mois préc.": "الشهر السابق", "au": "في", "Bilan du mois": "حصيلة الشهر", "+ Dépotage": "+ التفريغ", "− Distribution": "− التوزيع", "+ Aspiration": "+ السحب", "± Écart jaugeage et ajustements": "± فارق القياس والتعديلات", "Total dépotage": "مجموع التفريغ", "Total distribution": "مجموع التوزيع", "Distribution par type": "التوزيع حسب النوع", "Distribution par jour": "التوزيع حسب اليوم", "Distribution par camion": "التوزيع حسب الشاحنة", "Moyenne par jour d’activité": "المتوسط لكل يوم نشاط", "Jour le plus chargé": "اليوم الأكثر نشاطًا", "moyenne": "المتوسط", "Contrôle qualité": "مراقبة الجودة", "Non conformes (eau)": "غير مطابقة (ماء)", "Sorties par cuve (chargements)": "المخرجات لكل خزان (التحميلات)", "Réceptions par cuve (dépotages)": "المستلمات لكل خزان (التفريغات)", "Pertes et écarts de jaugeage": "الخسائر وفوارق القياس", "Écart net du mois": "الفارق الصافي للشهر", "Taux (écart ÷ dépotages)": "النسبة (الفارق ÷ التفريغات)", "Cumul depuis le début": "التراكمي منذ البداية", "Comparatif sur 6 mois": "مقارنة على 6 أشهر", "Distrib.": "التوزيع", "ravitaillements": "عمليات تموين", "ravitaillement": "عملية تموين", "réceptions": "استلامات", "réception": "استلام", "chargements": "تحميلات", "chargement": "تحميل", "jaugeages": "قياسات", "jaugeage": "قياس", "cm": "سم"};
+const RULES=[
+[/Stock insuffisant : (.+?) L disponibles\./,'المخزون غير كافٍ: $1 L متوفر.'],
+[/Capacité dépassée : (.+?) L libres\./,'السعة متجاوزة: $1 L فارغ فقط.'],
+[/(\d+) saisies? en attente d’envoi : conservées? sur cet appareil\./,'$1 إدخال في انتظار الإرسال: محفوظ على هذا الجهاز.'],
+[/Hors ligne · (\d+) en attente/,'غير متصل · $1 في الانتظار'],
+[/Hauteur \(cm\), 0 à (\d+)/,'الارتفاع (سم)، من 0 إلى $1'],
+[/(\d+) min\b/g,'$1 د'],[/(\d+) h\b/g,'$1 سا'],[/(\d+) j\b/g,'$1 ي']
+];
+let lang=get('am_lang','fr');
+const ARX=new RegExp('(^|[^\\p{L}\\d])('+Object.keys(AR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','gu');
+const trs=t=>{if(lang!=='ar'||!t||!t.trim())return t;let x=t;for(const [r,v] of RULES)x=x.replace(r,v);x=x.replace(ARX,(m,p,k)=>p+AR[k]);return x.replace(/([+\-−±]?\d[\d\u202f\u00a0 ]*(?:[.,]\d+)?) ?(L|cm|سم|°C|%)(?![\p{L}])/gu,'\u2066$1 $2\u2069')};
+const tx=h=>lang!=='ar'?h:h.replace(/>([^<>]+)</g,(m,t)=>'>'+trs(t)+'<').replace(/(placeholder|aria-label|title)="([^"]*)"/g,(m,a,v)=>`${a}="${trs(v)}"`);
+const LOC=()=>lang==='ar'?'ar-DZ-u-nu-latn':'fr-FR';
+const setDir=()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'};setDir();
+const langBtn=()=>`<button class="lg" data-lang aria-label="Langue">${lang==='ar'?'FR':'ع'}</button>`;
 
 const ref=id=>D.refs.find(r=>r.id===id);
-// Camion dont le dernier chargement contenait de l’eau : bloqué jusqu’à un jaugeage du directeur
+// Camion dont le dernier chargement contenait de l’eau : bloqué jusqu’à un jaugeage du gérant
 const nonconf=id=>{const l=D.ops.filter(o=>o.type==='ch'&&o.dst===id&&o.eau==='pos').pop();return !!l&&!D.ops.some(o=>o.type==='ja'&&o.dst===id&&o.at>l.at)};
 const full=r=>{if(r.kind==='dest')return r.type;const m=r.kind==='tank'&&r.num.match(/^S(\d+)-C(\d+)$/);return m?`Station ${m[1]} Cuve ${m[2]}`:r.type+' '+r.num};
 const stock=(id,t)=>D.ops.reduce((s,o)=>(o.id===skip||(t&&new Date(o.at)>=t))?s:o.type==='ja'?(o.dst===id?o.q:s):s+(o.dst===id?o.q:0)-(o.src===id?o.q:0),ref(id)?.init||0);
 const litres=(r,x)=>{const a=r?.cal;if(!a)return x;if(x<0||x>a.length-1)return NaN;const i=Math.floor(x);if(a[i]==null||(x>i&&a[i+1]==null))return NaN;return Math.round(i===a.length-1?a[i]:a[i]+(a[i+1]-a[i])*(x-i))};
 // Barème inversé : quantité (L) -> hauteur (cm)
 const hauteur=(r,q)=>{const a=r?.cal;if(!a)return null;if(q<=0)return 0;let i=0;for(let j=1;j<a.length;j++){if(a[j]==null)continue;if(q<=a[j])return i+(j-i)*(q-a[i])/(a[j]-a[i]||1);i=j}return null};
-const cmTxt=(r,q)=>{const h=hauteur(r,q);return h==null?'— cm':h.toLocaleString('fr-FR',{maximumFractionDigits:1})+' cm'};
+const cmTxt=(r,q)=>{if(!r.cal)return '';const h=hauteur(r,q);return h==null?'— cm':h.toLocaleString('fr-FR',{maximumFractionDigits:1})+' cm'};
 const O=a=>a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
 const tlabel=r=>{const m=r.num.match(/C(\d+)$/);return m?'Cuve '+m[1]:r.num}, slabel=s=>s.replace(/^Station S(\d+)$/,'Station $1');
 const opts=(k,f=()=>1)=>O(D.refs.filter(r=>r.kind===k&&!r.off&&f(r)).map(r=>[r.id,k==='tank'?tlabel(r):full(r)]));
@@ -153,7 +195,7 @@ function opForm(t,o){const T=O(types('tank').map(s=>[s,slabel(s)]));let h='';
  else if(t==='de')h=inp('bl','N° BL','autocapitalize="characters" maxlength="30"')+`<div class="two">${sel('stn',T,'Station')}${sel('dst','','Cuve')}</div>`+nin('q','Quantité (L)','min="1" step="1"');
  else h=sel('mode',O([['c','Cuve'],['t','Camion citerne']]),'Source')+`<fieldset id="g1" class="form fs"><div class="two">${sel('stn',T,'Station')}${sel('src','','Cuve')}</div></fieldset><fieldset id="g2" class="form fs" disabled hidden>${sel('tsrc',opts('truck'),'Camion citerne (source)')}</fieldset>`+sel('dst',opts('truck'),'Vers le camion citerne')+nin('q','Quantité (L)','min="1" step="1"')
   +`<div class="two">${nin('cond','Cond. (pS/m)','min="0"')}${nin('dens','Densité 15 °C','min="0.7" max="0.9" step="0.0001"')}</div>${nin('temp','Température (°C)','min="-40" max="70" step="0.1"')}<small>Présence d’eau</small><div class="seg"><label class="n"><input type="radio" name="eau" value="neg" required> Négatif ✔️</label><label class="p"><input type="radio" name="eau" value="pos"> Positif 🚫</label></div><p id="nc" class="neg" hidden><b>🚫 Produit non conforme, impropre à la distribution</b></p>`;
- const warn=(t==='di'||t==='as')&&!types('dest').length?'<small class="neg">Aucun type d’avion enregistré : à ajouter par le directeur (Réglages).</small>':'';
+ const warn=(t==='di'||t==='as')&&!types('dest').length?'<small class="neg">Aucun type d’avion enregistré : à ajouter par le gérant (Réglages).</small>':'';
  return `<form id="op" class="form">${o?`<label>Date et heure<input type="datetime-local" name="at" value="${lt(o.at)}" required></label>`:''}${h}${warn}<button class="go">${o?'Enregistrer les modifications':'Enregistrer'}</button></form>`}
 function fillOp(f,o){const set=(k,v)=>{if(f[k]!=null&&v!=null&&v!=='')f[k].value=v};
  if(o.type==='de'){set('bl',o.bl);const d=ref(o.dst);if(d){set('stn',d.type);relink(f);set('dst',o.dst)}set('q',o.q)}
@@ -161,9 +203,9 @@ function fillOp(f,o){const set=(k,v)=>{if(f[k]!=null&&v!=null&&v!=='')f[k].value
   set('dst',o.dst);set('q',o.q);set('cond',o.cond);set('dens',o.dens);set('temp',o.temp);if(o.eau){f.eau.value=o.eau;$('#nc').hidden=o.eau!=='pos'}}
  if(o.type==='as'){set('dst',o.dst);set('dtype',o.dtype);set('dnum',o.dnum);set('q',o.q)}
  if(o.type==='di'){set('src',o.src);set('dtype',o.dtype);set('dnum',o.dnum);set('q',o.q)}}
-function relink(f){if(f.stn&&f.dst&&tab==='de')f.dst.innerHTML=opts('tank',r=>r.type===f.stn.value);else if(f.stn&&f.src)f.src.innerHTML=opts('tank',r=>r.type===f.stn.value)}
+function relink(f){if(f.stn&&f.dst&&tab==='de')f.dst.innerHTML=tx(opts('tank',r=>r.type===f.stn.value));else if(f.stn&&f.src)f.src.innerHTML=tx(opts('tank',r=>r.type===f.stn.value))}
 function setMode(f){const t=f.mode.value==='t',a=f.querySelector('#g1'),b=f.querySelector('#g2');a.disabled=a.hidden=t;b.disabled=b.hidden=!t}
-function showMes(f){const b=f.querySelector('#mes');if(!b)return;const at=f.at?new Date(f.at.value||Date.now()).toISOString():'';b.innerHTML=mesBox(mesure(f.src.value,at),'Mesures reprises du chargement du')}
+function showMes(f){const b=f.querySelector('#mes');if(!b)return;const at=f.at?new Date(f.at.value||Date.now()).toISOString():'';b.innerHTML=tx(mesBox(mesure(f.src.value,at),'Mesures reprises du chargement du'))}
 function wire(){const f=$('#op');if(!f)return;const l=last[tab]||{};
  if(modal==='ed'){if(f.stn)relink(f);if(f.mode)setMode(f);fillOp(f,D.ops.find(x=>x.id===editId));return showMes(f)}
  if(f.stn){if(l.stn)f.stn.value=l.stn;relink(f)}
@@ -188,7 +230,7 @@ function opRow(o,adm,withDate){const t=o.type,pos=o.eau==='pos',ja=t==='ja',d=ne
   .filter(Boolean).map(([k,v])=>`<div class="rw"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
  const mes=t==='ch'&&o.eau?chips(o):t==='di'?mesBox(mesure(o.src,o.at),'Mesures du chargement du'):'';
  const time=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),date=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'});
- return `<details class="op t-${t}${pos?' nc':''}" data-op="${esc(o.id)}"${opened.has(o.id)?' open':''}><summary><time>${withDate&&ymd(d)!==ymd()?date:time}</time><b>${pos?'🚫 ':''}${esc(line)}</b>${me.role==='dist'?'':`<small>${esc(o.by)}</small>`}<span class="q">${n(o.q)} L</span></summary><div class="det">${rows}${mes?`<div class="mes">${mes}</div>`:''}${adm?`<div class="acts">${ja?'':`<button class="sm" data-edit="${esc(o.id)}">Modifier</button>`}<button class="sm" data-del="${esc(o.id)}">Supprimer</button></div>`:''}</div></details>`}
+ return `<details class="op t-${t}${pos?' nc':''}" data-op="${esc(o.id)}"${opened.has(o.id)?' open':''}><summary><time>${withDate&&ymd(d)!==ymd()?date:time}</time>${pend.has(o.id)?'<i class="pd" title="En attente d’envoi">⏳</i>':''}<b>${pos?'🚫 ':''}${esc(line)}</b>${me.role==='dist'?'':`<small>${esc(o.by)}</small>`}<span class="q">${n(o.q)} L</span></summary><div class="det">${rows}${mes?`<div class="mes">${mes}</div>`:''}${adm?`<div class="acts">${ja?'':`<button class="sm" data-edit="${esc(o.id)}">Modifier</button>`}<button class="sm" data-del="${esc(o.id)}">Supprimer</button></div>`:''}</div></details>`}
 const opList=(l,adm,withDate)=>l.length?`<div class="card ops">${l.map(o=>opRow(o,adm,withDate)).join('')}</div>`:'';
 // Niveau réel d’un liquide dans un cylindre horizontal : fraction du volume -> fraction de la hauteur
 const lvl=p=>{if(!(p>0))return 0;if(p>=1)return 1;let a=0,b=1;for(let i=0;i<22;i++){const t=(a+b)/2,h=2*t,A=Math.acos(1-h)-(1-h)*Math.sqrt(Math.max(0,2*h-h*h));A/Math.PI<p?a=t:b=t}return(a+b)/2};
@@ -244,6 +286,20 @@ function hist(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=n
  const ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b});
  return `<div class="card"><label>Journée<input type="date" name="day" value="${day}" max="${ymd()}"></label></div><small>Volumes à la fin de la journée</small>`+levels(b,false)+(ops.length?`<div class="sec"><span>Opérations du jour</span><span>${ops.length}</span></div>`+opList(ops,me.role==='admin'):'<p><small>Aucune opération ce jour.</small></p>')}
 let hsel='',lastDay=ymd();
+const d30=()=>ymd(new Date(Date.now()-30*864e5));
+let hf={on:false,from:d30(),to:ymd(),type:'',by:'',truck:'',dtype:'',q:''};
+function hsearch(adm){const all=D.ops,P=[...new Set(all.map(o=>o.by).filter(Boolean))].sort(),X=D.refs.filter(r=>r.kind==='truck'&&!r.off),Y=[...new Set(all.map(o=>o.dtype).filter(Boolean))].sort();
+ const a=new Date(hf.from+'T00:00:00'),b=new Date(hf.to+'T23:59:59.999'),q=hf.q.trim().toLowerCase();
+ const hay=o=>[o.by,o.bl,o.dtype,o.dnum,plane(o),full_(o.src),full_(o.dst),short(o.src),short(o.dst),TT[o.type]].join(' ').toLowerCase();
+ const l=all.filter(o=>{const t=new Date(o.at);return t>=a&&t<=b&&(!hf.type||o.type===hf.type)&&(!hf.by||o.by===hf.by)&&(!hf.truck||o.src===hf.truck||o.dst===hf.truck)&&(!hf.dtype||o.dtype===hf.dtype)&&(!q||hay(o).includes(q))}).reverse();
+ const L=l.filter(o=>o.type!=='ja'),tot=L.reduce((s,o)=>s+o.q,0),opt=(v,t,x)=>`<option value="${esc(v)}"${x===v?' selected':''}>${esc(t)}</option>`;
+ return `<form id="hf" class="card form"><div class="two"><label>Du<input type="date" name="from" value="${hf.from}" max="${ymd()}"></label><label>Au<input type="date" name="to" value="${hf.to}" max="${ymd()}"></label></div>
+ <div class="two"><label>Opération<select name="type">${opt('','Toutes',hf.type)}${Object.entries(TT).map(([k,v])=>opt(k,v,hf.type)).join('')}</select></label><label>Personne<select name="by">${opt('','Toutes',hf.by)}${P.map(x=>opt(x,x,hf.by)).join('')}</select></label></div>
+ <div class="two"><label>Camion<select name="truck">${opt('','Tous',hf.truck)}${X.map(r=>opt(r.id,full(r),hf.truck)).join('')}</select></label><label>Type d’avion<select name="dtype">${opt('','Tous',hf.dtype)}${Y.map(x=>opt(x,x,hf.dtype)).join('')}</select></label></div>
+ <label>Recherche libre (n° d’avion, BL, cuve…)<input type="search" name="q" value="${esc(hf.q)}" placeholder="Ex. 942" autocomplete="off"></label><div class="two"><button class="go">Rechercher</button><button type="button" data-hfreset>Réinitialiser</button></div></form>`
+ +`<div class="sec"><span>${l.length} opération${l.length>1?'s':''}</span><span>${hf.type==='ja'?'':n(tot)+' L'}</span></div>`
+ +(l.length?opList(l.slice(0,150),adm,true)+(l.length>150?'<small>150 premières opérations affichées : affinez la recherche.</small>':''):'<p><small>Aucune opération ne correspond.</small></p>')}
+const hbar=()=>`<button class="sm wide" data-hf>${hf.on?'← Retour à la journée':'🔍 Recherche et filtres'}</button>`;
 const tot=t=>n(D.refs.filter(r=>!r.off&&r.kind!=='dest').reduce((s,r)=>s+stock(r.id,t),0));
 function histV(){const [y,m,d]=day.split('-').map(Number),a=new Date(y,m-1,d),b=new Date(y,m-1,d+1),
  ops=D.ops.filter(o=>{const t=new Date(o.at);return t>=a&&t<b}),
@@ -267,23 +323,38 @@ function stats(){const [y,m]=month.split('-').map(Number),a=new Date(y,m-1,1),b=
  const kp=(t,v,sub,c)=>`<div class="card" style="--c:${c}"><small>${t}</small><div class="num">${n(v)} L</div><small>${sub}</small></div>`;
  const nb=(l,w)=>`${l.length} ${w}${l.length>1?'s':''}`;
  const group=(l,f)=>{const g=new Map();l.forEach(o=>{const k=f(o),x=g.get(k)||[];x.push(o);g.set(k,x)});return [...g].sort((p,q)=>sum(q[1])-sum(p[1]))};
- const bars=(id,list,sub,unit)=>list.length?`<div class="card">${list.map(([k,l])=>`<details class="ty" data-op="${esc(id+k)}"${opened.has(id+k)?' open':''}><summary><div class="r2"><b>${esc(k)}</b><b>${n(sum(l))} L</b></div><div class="bar"><i style="width:${sum(l)/sum(list[0][1])*100}%"></i></div><small>${nb(l,unit)} · ${Math.round(sum(l)/DI*100)} % · moyenne ${n(sum(l)/l.length)} L</small></summary>${group(l,sub).map(([j,z])=>`<div class="rw"><span>${esc(j)} <small>(${z.length})</small></span><b class="q">${n(sum(z))} L</b></div>`).join('')}</details>`).join('')}</div>`:'';
+ const bars=(id,list,sub,unit,TOT=DI)=>list.length?`<div class="card">${list.map(([k,l])=>`<details class="ty" data-op="${esc(id+k)}"${opened.has(id+k)?' open':''}><summary><div class="r2"><b>${esc(k)}</b><b>${n(sum(l))} L</b></div><div class="bar"><i style="width:${sum(l)/sum(list[0][1])*100}%"></i></div><small>${nb(l,unit)} · ${Math.round(sum(l)/(TOT||1)*100)} % · moyenne ${n(sum(l)/l.length)} L</small></summary>${group(l,sub).map(([j,z])=>`<div class="rw"><span>${esc(j)} <small>(${z.length})</small></span><b class="q">${n(sum(z))} L</b></div>`).join('')}</details>`).join('')}</div>`:'';
  const sec=t=>`<div class="sec"><span>${t}</span></div>`;
  const nbj=new Date(y,m,0).getDate(),days=Array.from({length:nbj},(_,i)=>sum(di.filter(o=>new Date(o.at).getDate()===i+1))),max=Math.max(...days),act=days.filter(v=>v>0).length;
+ const aut=()=>{const t30=new Date(Date.now()-30*864e5),moy=sum(D.ops.filter(o=>o.type==='di'&&new Date(o.at)>=t30))/30,now=total(null);
+  if(!(moy>0))return '';const j=now/moy;return `<div class="card aut"><small>Autonomie estimée (moyenne des 30 derniers jours)</small><div class="num">${j>=10?Math.round(j):j.toFixed(1)} jours</div><small>${n(now)} L ÷ ${n(moy)} L par jour · épuisement vers le ${new Date(Date.now()+j*864e5).toLocaleDateString('fr-FR')}</small></div>`};
  let h=`<div class="card"><label>Mois<input type="month" name="month" value="${month}" max="${ymd().slice(0,7)}"></label></div>`
- +`<div class="kp">${kp('Stock début mois',s0,'au 01/'+String(m).padStart(2,'0'),'var(--navy2)')}${kp(cur?'Stock actuel':'Stock fin mois',s1,(s1>=s0?'+':'')+n(s1-s0)+' L sur le mois','var(--info)')}${kp('Total dépotage',DE,nb(de,'réception'),'#5b6bd6')}${kp('Total distribution',DI,nb(di,'ravitaillement')+(evo===null?'':` · ${evo>=0?'▲':'▼'} ${Math.abs(evo)} % / mois préc.`),'#178a4c')}</div>`;
+ +aut()+`<div class="kp">${kp('Stock début mois',s0,'au 01/'+String(m).padStart(2,'0'),'var(--navy2)')}${kp(cur?'Stock actuel':'Stock fin mois',s1,(s1>=s0?'+':'')+n(s1-s0)+' L sur le mois','var(--info)')}${kp('Total dépotage',DE,nb(de,'réception'),'#5b6bd6')}${kp('Total distribution',DI,nb(di,'ravitaillement')+(evo===null?'':` · ${evo>=0?'▲':'▼'} ${Math.abs(evo)} % / mois préc.`),'#178a4c')}</div>`;
  h+=sec('Bilan du mois')+`<div class="card bil">${[['Stock début',n(s0)],['+ Dépotage',n(DE)],['− Distribution',n(DI)],AS&&['+ Aspiration',n(AS)],ec&&['± Écart jaugeage et ajustements',(ec>0?'+':'')+n(ec)]].filter(Boolean).map(([k,v])=>`<div class="rw"><span>${k}</span><b>${v} L</b></div>`).join('')}<div class="rw last"><span>${cur?'Stock actuel':'Stock fin'}</span><b>${n(s1)} L</b></div></div>`;
  if(di.length){h+=sec('Distribution par type')+bars('ty:',group(di,o=>o.dtype||'Autre'),o=>'N°'+(o.dnum||'—'),'ravitaillement')
   +sec('Distribution par jour')+`<div class="card"><div class="days">${days.map((v,i)=>`<i class="${v?'':'z'}" style="height:${v?v/max*100:2}%" title="${i+1} : ${n(v)} L"></i>`).join('')}</div><div class="r2"><small>1</small><small>${nbj}</small></div><div class="rw"><span>Moyenne par jour d’activité</span><b class="q">${n(DI/act)} L</b></div><div class="rw"><span>Jour le plus chargé</span><b class="q">${String(days.indexOf(max)+1).padStart(2,'0')}/${String(m).padStart(2,'0')} · ${n(max)} L</b></div></div>`
   +sec('Distribution par camion')+bars('tr:',group(di,o=>full_(o.src)),o=>o.dtype||'Autre','ravitaillement')}
  if(ch.length){const bad=ch.filter(o=>o.eau==='pos').length;h+=sec('Contrôle qualité')+`<div class="card"><div class="rw"><span>Chargements (${ch.length})</span><b class="q">${n(sum(ch))} L</b></div><div class="rw"><span>Non conformes (eau)</span><b class="q ${bad?'neg':'okt'}">${bad}</b></div></div>`}
+ const sgn=v=>(v>0?'+':'')+n(v),cl=v=>v<0?'neg':v>0?'okt':'';
+ // Sorties et entrées par cuve
+ const outT=ch.filter(o=>ref(o.src)?.kind==='tank');
+ if(outT.length)h+=sec('Sorties par cuve (chargements)')+bars('co:',group(outT,o=>full_(o.src)),o=>full_(o.dst),'chargement',sum(outT));
+ if(de.length)h+=sec('Réceptions par cuve (dépotages)')+bars('rc:',group(de,o=>full_(o.dst)),o=>bl(o),'réception',DE);
+ // Pertes et écarts de jaugeage
+ const ja=ops.filter(o=>o.type==='ja'&&o.ecart),jaAll=D.ops.filter(o=>o.type==='ja'&&o.ecart&&new Date(o.at)<b),E=ja.reduce((s,o)=>s+o.ecart,0),EC=jaAll.reduce((s,o)=>s+o.ecart,0);
+ if(ja.length){const g=new Map();ja.forEach(o=>{const k=full_(o.dst),x=g.get(k)||{e:0,k:0};x.e+=o.ecart;x.k++;g.set(k,x)});
+  h+=sec('Pertes et écarts de jaugeage')+`<div class="card bil"><div class="rw"><span>Écart net du mois</span><b class="${cl(E)}">${sgn(E)} L</b></div>${DE?`<div class="rw"><span>Taux (écart ÷ dépotages)</span><b class="${cl(E)}">${(E/DE*100).toLocaleString('fr-FR',{maximumFractionDigits:2,signDisplay:'exceptZero'})} %</b></div>`:''}<div class="rw"><span>Cumul depuis le début</span><b class="${cl(EC)}">${sgn(EC)} L</b></div></div>`
+  +`<div class="card">${[...g].sort((p,q)=>p[1].e-q[1].e).map(([k,x])=>`<div class="rw"><span>${esc(k)} <small>(${x.k} jaugeage${x.k>1?'s':''})</small></span><b class="q ${cl(x.e)}">${sgn(x.e)} L</b></div>`).join('')}</div>`}
+ // Comparatif sur 6 mois
+ const M=Array.from({length:6},(_,i)=>{const d0=new Date(y,m-1-(5-i),1),d1=new Date(y,m-(5-i),1),l=between(d0,d1);return{k:d0,de:sum(l.filter(o=>o.type==='de')),di:sum(l.filter(o=>o.type==='di')),e:l.filter(o=>o.type==='ja').reduce((s,o)=>s+(o.ecart||0),0)}}),mx=Math.max(1,...M.map(z=>Math.max(z.de,z.di)));
+ h+=sec('Comparatif sur 6 mois')+`<div class="card cmp"><div class="cr hd"><span></span><span>Dépotage</span><span>Distrib.</span><span>Écart</span></div>${M.map((z,i)=>`<div class="cr${i===5?' now':''}"><span>${z.k.toLocaleDateString(LOC(),{month:'short',year:'2-digit'})}</span><span><i class="bx" style="width:${z.de/mx*100}%;background:#5b6bd6"></i>${n(z.de)}</span><span><i class="bx" style="width:${z.di/mx*100}%;background:#178a4c"></i>${n(z.di)}</span><span class="${cl(z.e)}">${z.e?sgn(z.e):'—'}</span></div>`).join('')}</div>`;
  return h}
 function today(){const d=new Date().toDateString();
  const l=D.ops.filter(o=>o.by===me.name&&new Date(o.at).toDateString()===d).reverse();
  return l.length?`<div class="sec"><span>Aujourd’hui</span><span>${l.length}</span></div>`+opList(l,false):''}
 function stForm(){const r=ref(cur),tr=r.kind==='truck',st=[['ok','Disponible'],['ko','Indisponible'],...(tr?[['ms','Mission']]:[])];
  return `<div class="ov"><div class="dlg"><div class="hd"><h2>${esc(full(r))}</h2><button class="sm" data-close>Fermer</button></div><div class="card">${shape(r,stock(cur))}</div><p id="msg">${esc(note)}</p>
- <form id="st" class="form">${r.cal?`<input name="h" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Hauteur (cm), 0 à ${r.cal.length-1}" aria-label="Hauteur">`:''}<input name="q" type="number" min="0" step="1" inputmode="numeric" placeholder="Qté (L)" aria-label="Quantité">
+ ${r.cal?'':'<small>Jauge graduée directement en litres : saisir la quantité lue.</small>'}<form id="st" class="form">${r.cal?`<input name="h" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Hauteur (cm), 0 à ${r.cal.length-1}" aria-label="Hauteur">`:''}<input name="q" type="number" min="0" step="1" inputmode="numeric" placeholder="Qté (L)" aria-label="Quantité">
  <div class="seg">${st.map(([v,t])=>`<label class="pick s-${v}"><input type="radio" name="s" value="${v}" ${(r.st||'ok')===v?'checked':''}> ${t}</label>`).join('')}</div><button class="go">Enregistrer</button></form></div></div>`}
 function fields(k,r){const i=(nm,ph,x='')=>`<input name="${nm}" placeholder="${ph}" aria-label="${ph}" value="${esc(r[nm])}" required ${x}>`;
  return i('type',k==='tank'?'Station':'Type')+(k==='dest'?'':i('num','Numéro')+i('cap','Capacité (L)','type="number" min="0"')+`<input name="init" type="number" min="0" placeholder="Stock initial (L)" aria-label="Stock initial" value="${esc(r.init)}">`)}
@@ -291,16 +362,18 @@ function fields(k,r){const i=(nm,ph,x='')=>`<input name="${nm}" placeholder="${p
 function render(){
  if(ymd()!==lastDay){if(day===lastDay)day=ymd();lastDay=ymd()}
  armed=null;D.ops.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
- if(!me){app.innerHTML=`<div class="login"><div class="mark">${MARK(120)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
-  :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p></div>`;return}
+ if(!me){app.innerHTML=tx(`<div class="login"><div class="mark">${MARK(120)}</div><div class="orn"><i></i><b></b><i></i></div><small>Gestion du carburant</small>`+(DEMO?`<small>Mode démonstration : les données restent sur cet appareil.</small><div class="form">${Object.entries(ROLE).map(([k,v])=>`<button class="${k==='admin'?'go':''}" data-demo="${k}">Entrer comme ${v.toLowerCase()}</button>`).join('')}</div>`
+  :`<form id="login" class="form"><input name="c" type="password" placeholder="Code secret" aria-label="Code secret" autocomplete="current-password" required><button class="go">Entrer</button><button type="button" data-view>Consulter sans code</button></form>`)+`<p id="msg">${esc(note)}</p>${Q.length?`<small>${Q.length} saisie${Q.length>1?'s':''} en attente d’envoi : conservée${Q.length>1?'s':''} sur cet appareil.</small>`:''}${langBtn()}</div>`);return}
  const adm=me.role==='admin', dist=me.role==='dist';
+ pend=new Set(Q.map(x=>x.a?.p_op?.id||x.a?.p_id).filter(Boolean));
  const tabs=me.role==='viewer'?['stock','hi','sit','stat']:['stock','de','ch','di','as','hi','stat','sit','set'];
  if(!dist&&!tabs.includes(tab))tab=tabs[0];
- let h=`<div class="top"><span class="mark">${MARK(48)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${Q.length?`<span class="chip">${Q.length} en attente</span>`:''}${navigator.onLine?'':' <span class="chip">Hors ligne</span>'}</div><button data-out aria-label="Quitter">${svg('out')}</button></div>`
-  +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',stat:'Statistiques',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`;
+ const off=!navigator.onLine||!net,hm=t=>t?new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+ let h=`<div class="top"><span class="mark">${MARK(48)}</span><div class="who"><b>${esc(me.name)}</b><br><small>${ROLE[me.role]}</small> ${DEMO?'':`<button class="pill ${off?'off':Q.length?'wait':'ok'}" data-sync>${off?(Q.length?`Hors ligne · ${Q.length} en attente`:'Hors ligne')+(lastSync?' · données de '+hm(lastSync):''):Q.length?`${Q.length} en attente · envoi…`:'À jour '+hm(lastSync)}</button>`}</div>${langBtn()}<button data-out aria-label="Quitter">${svg('out')}</button></div>`
+  +(dist?'':`<nav class="${me.role==='viewer'?'fill':''}">${tabs.map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${TT[t]||{stock:'Stocks',hi:'Historique',sit:'Situation',stat:'Statistiques',set:'Réglages'}[t]}</button>`).join('')}</nav>`)+`<p id="msg">${esc(note)}</p>`+(rej.length?`<div class="card rj"><b>⚠ ${rej.length} saisie${rej.length>1?'s':''} refusée${rej.length>1?'s':''} par le serveur</b>${rej.map(x=>`<div class="rw"><span>${esc(x.txt)}</span><small>${esc(x.msg)}</small></div>`).join('')}<button class="sm" data-rejok>Compris</button></div>`:'');
  if(dist)h+=`<div class="tiles t3"><button class="tile ch" data-open="ch">${svg('ch',28)}Chargement</button><button class="tile di" data-open="di">${svg('di',28)}Distribution</button><button class="tile as" data-open="as">${svg('as',28)}Aspiration</button></div>`+today();
  else if(tab==='stock')h+=levels(null,adm);
- else if(tab==='hi')h+=me.role==='viewer'?histV():hist();
+ else if(tab==='hi')h+=hbar()+(hf.on?hsearch(adm):me.role==='viewer'?histV():hist());
  else if(tab==='sit')h+=situ(adm);
  else if(tab==='stat')h+=stats();
  else if(TT[tab]){
@@ -308,19 +381,23 @@ function render(){
   h+=opList(D.ops.filter(o=>o.type===tab).slice().reverse().slice(0,40),adm,true)}
  else{h+=Object.entries(K).map(([k,t])=>`<div class="sec"><span>${t}</span></div>`+D.refs.filter(r=>r.kind===k&&!r.off).map(r=>adm?`<form class="card form" data-ref="${esc(r.id)}"><div class="two">${fields(k,r)}</div><div class="two"><button>Modifier</button><button type="button" data-off="${esc(r.id)}">Retirer</button></div></form>`:`<div class="card">${esc(full(r))}${r.cap?' · '+n(r.cap)+' L':''}</div>`).join('')+(adm?`<form class="card form" data-new="${k}"><div class="two">${fields(k,{})}</div><button class="go">Ajouter</button></form>`:'')).join('');
   if(adm)h+=`<div class="sec"><span>Mon code secret</span></div>`+(DEMO?'<small>Disponible après connexion à la base de données.</small>':`<form id="pw" class="card form"><input name="a" type="password" minlength="8" autocomplete="new-password" placeholder="Nouveau code (8 caractères minimum)" aria-label="Nouveau code" required><input name="b" type="password" minlength="8" autocomplete="new-password" placeholder="Répéter le nouveau code" aria-label="Répéter le code" required><p id="pwm" class="neg"></p><button class="go">Changer mon code</button></form>`);
-  if(adm)h+=`<div class="sec"><span>Distributeurs</span></div>`+(D.users||[]).map(u=>`<div class="card r2"><b>${esc(u.name)}</b><button class="sm" data-udel="${esc(u.name)}">Révoquer</button></div>`).join('')+(DEMO?'<small>Les codes personnels s’activent après connexion à la base de données.</small>':`<form id="user" class="card form"><input name="name" placeholder="Nom du distributeur" aria-label="Nom" required><input name="code" placeholder="Code secret personnel (4 caractères minimum)" aria-label="Code" minlength="4" required><button class="go">Ajouter</button></form>`)}
+  if(adm){const cfg=D.cfg||{},ago=t=>{if(!t)return 'jamais';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'à l’instant':m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' j'};
+   h+=`<div class="sec"><span>Sécurité</span></div>`+(DEMO?'<small>Disponible après connexion à la base de données.</small>':`<div class="card form"><label>Verrouillage après inactivité<select name="idle_min">${[[0,'Jamais'],[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes'],[60,'1 heure']].map(([v,t])=>`<option value="${v}"${+(cfg.idle_min??30)===v?' selected':''}>${t}</option>`).join('')}</select></label><label>Accès contrôleur sans code<select name="open_viewer"><option value="1"${cfg.open_viewer!=='0'?' selected':''}>Autorisé</option><option value="0"${cfg.open_viewer==='0'?' selected':''}>Interdit : code obligatoire</option></select></label></div>`)
+   +`<div class="sec"><span>Utilisateurs</span></div>`+(D.users||[]).map(u=>`<div class="card usr${u.active===false?' off':''}"><div class="r2"><b>${esc(u.name)}</b><span class="tg">${ROLE[u.role]||u.role}${u.active===false?' · Désactivé':''}</span></div><small>Dernière connexion : ${ago(u.last)}</small><div class="acts"><button class="sm" data-uact="${esc(u.name)}">${u.active===false?'Activer':'Désactiver'}</button><details class="rs"><summary class="sm">Nouveau code</summary><form data-ureset="${esc(u.name)}" class="form"><input name="code" placeholder="Nouveau code (4 caractères minimum)" aria-label="Nouveau code" minlength="4" required><button class="go">Valider</button></form></details><button class="sm" data-udel="${esc(u.name)}">Supprimer</button></div></div>`).join('')
+   +(DEMO?'<small>Les comptes personnels s’activent après connexion à la base de données.</small>':`<form id="user" class="card form"><input name="name" placeholder="Nom de l’utilisateur" aria-label="Nom" required><select name="role" aria-label="Rôle"><option value="dist">Distributeur</option><option value="viewer">Contrôleur (avec code)</option></select><input name="code" placeholder="Code secret personnel (4 caractères minimum)" aria-label="Code" minlength="4" required><button class="go">Ajouter</button></form>`)}}
  if(modal==='nc')h+=`<div class="ov"><div class="dlg bad"><h2>🚫 Produit non conforme</h2><p>Présence d’eau : produit impropre à la distribution.</p><button class="go" data-close>OK</button></div></div>`;
  else if(modal==='st')h+=stForm();
  else if(modal==='ed'){const o=D.ops.find(x=>x.id===editId);h+=`<div class="ov"><div class="dlg"><div class="hd"><h2>Modifier · ${TT[o.type]}</h2><button class="sm" data-close>Fermer</button></div><p id="msg">${esc(note)}</p>${opForm(o.type,o)}</div></div>`}
  else if(modal)h+=`<div class="ov"><div class="dlg"><div class="hd"><h2>${TT[modal]}</h2><button class="sm" data-close>Fermer</button></div><p id="msg">${esc(note)}</p>${opForm(modal)}</div></div>`;
- app.innerHTML=DEFS+h;wire()}
+ app.innerHTML=tx(DEFS+h);wire()}
 
-app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(nm==='month'){month=e.target.value||ymd().slice(0,7);return render()}if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(f?.id==='op'&&(nm==='src'||nm==='at'))showMes(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
-const mm=t=>($('.ov #msg')||$('#msg')).textContent=t;
+app.onchange=e=>{const f=e.target.form,nm=e.target.name;if(f?.id==='hf'){Object.assign(hf,Object.fromEntries(new FormData(f)));return render()}if(nm==='idle_min'||nm==='open_viewer'){D.cfg={...D.cfg,[nm]:e.target.value};return send('am_cfg_set',{p_key:nm,p_val:e.target.value})}if(nm==='month'){month=e.target.value||ymd().slice(0,7);return render()}if(nm==='day'){day=e.target.value||ymd();return render()}if(nm==='mode')setMode(f);if(f?.id==='op'&&nm==='stn')relink(f);if(f?.id==='op'&&(nm==='src'||nm==='at'))showMes(f);if(nm==='eau')$('#nc').hidden=e.target.value!=='pos'};
+const mm=t=>($('.ov #msg')||$('#msg')).textContent=trs(t);
 app.oninput=e=>{if(e.target.name==='h'){const f=e.target.form,x=e.target.value,q=litres(ref(cur),+x);f.q.value=x===''||isNaN(q)?'':q;mm(x!==''&&isNaN(q)?'Hauteur hors barème.':'')}};
 app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));note='';
  const mid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2),fail=m=>{note=m;mm(m)};
- if(f.id==='login'){code=v.c;me=null;return rpc('am_pull',{}).then(r=>{me=r.me;D=r.data;Q=[];save();render()}).catch(x=>{note=x.message;render()})}
+ if(f.id==='login')return login(v.c);
+ if(f.id==='hf'){Object.assign(hf,v,{q:v.q||''});if(!hf.from)hf.from=d30();if(!hf.to)hf.to=ymd();return render()}
  if(f.id==='op'){const ed=modal==='ed'?D.ops.find(x=>x.id===editId):null,q=+v.q,src=tab==='as'?'':tab==='ch'&&v.mode==='t'?v.tsrc:v.src;skip=ed?.id;
   const err=tab==='ch'&&src===v.dst?'Source et destination identiques.':!ed&&(tab==='ch'||tab==='di')&&nonconf(src)?'🚫 Produit non conforme dans ce camion : utilisation interdite jusqu’à un jaugeage du gérant.':(tab==='ch'||tab==='di')&&q>stock(src)?`Stock insuffisant : ${n(stock(src))} L disponibles.`:tab!=='di'&&stock(v.dst)+q>ref(v.dst).cap?`Capacité dépassée : ${n(ref(v.dst).cap-stock(v.dst))} L libres.`:'';
   skip=null;if(err)return fail(err);
@@ -339,7 +416,8 @@ app.onsubmit=e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new Fo
  if(f.id==='pw'){const pm=(m,ok)=>{const e=$('#pwm');e.textContent=m;e.className=ok?'okt':'neg'};
   if(v.a!==v.b)return pm('Les deux codes sont différents.');if(v.a===code)return pm('Choisissez un code différent de l’actuel.');
   return rpc('am_setcode',{p_new:v.a}).then(()=>{code=v.a;save();f.reset();pm('✔️ Code secret modifié.',1)}).catch(x=>pm(x.message))}
- if(f.id==='user'){f.reset();return send('am_user',{p_name:v.name.trim(),p_role:'dist',p_new:v.code})}
+ if(f.id==='user'){f.reset();return send('am_user',{p_name:v.name.trim(),p_role:v.role,p_new:v.code})}
+ if(f.dataset.ureset){f.reset();return send('am_user_reset',{p_name:f.dataset.ureset,p_new:v.code})}
  const r=f.dataset.ref?ref(f.dataset.ref):mk(f.dataset.new,'','x'+Date.now());
  Object.assign(r,v,{cap:+v.cap||0,init:+v.init||0});if(!f.dataset.ref)D.refs.push(r);send('am_ref',{p_ref:r})};
 let armed;
@@ -352,7 +430,13 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
  else if('close' in d){modal=null;editId=null}
  else if(d.hs)hsel=hsel===d.hs?'':d.hs;
  else if(d.tab)tab=d.tab;
- else if('out' in d){if(Q.length){note='Des saisies ne sont pas encore envoyées.';return render()}me=null;code='';tab='';if(!DEMO)D={refs:[],ops:[],users:[],sit:[]};ver='';save()}
+ else if('out' in d){if(!DEMO&&mineIdx()>=0){note='Des saisies ne sont pas encore envoyées.';return render()}return logout()}
+ else if('lang' in d){lang=lang==='ar'?'fr':'ar';put('am_lang',lang);setDir()}
+ else if('hf' in d){hf.on=!hf.on}
+ else if('hfreset' in d){hf={on:true,from:d30(),to:ymd(),type:'',by:'',truck:'',dtype:'',q:''}}
+ else if('sync' in d){sync();return render()}
+ else if('rejok' in d){rej=[];save()}
+ else if(d.uact){const u=D.users.find(x=>x.name===d.uact);u.active=u.active===false;send('am_user_set',{p_name:u.name,p_active:u.active});return}
  else{const key=d.del||d.off||d.udel;if(armed!==key){armed=key;b.textContent='Confirmer ?';return}
   if(d.del){D.ops=D.ops.filter(o=>o.id!==key);return send('am_del',{p_id:key})}
   if(d.off){const r=ref(key);r.off=true;return send('am_ref',{p_ref:r})}
@@ -360,6 +444,9 @@ app.onclick=e=>{const c=e.target.closest('[data-card]');if(c&&me?.role==='admin'
  render()};
 app.addEventListener('toggle',e=>{const id=e.target.dataset?.op;if(id)e.target.open?opened.add(id):opened.delete(id)},true);
 addEventListener('storage',()=>{D=get('am_data',D);render()});
-addEventListener('online',sync);addEventListener('offline',soft);setInterval(sync,10000);render();sync();
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true,capture:true}));
+setInterval(()=>{const m=+(D.cfg?.idle_min??30);if(me&&code&&!DEMO&&m>0&&navigator.onLine&&Date.now()-lastAct>m*60000)logout('Session verrouillée après inactivité. Saisies en attente conservées.')},20000);
+addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+addEventListener('online',()=>{soft();sync()});addEventListener('offline',soft);setInterval(sync,10000);render();sync();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
